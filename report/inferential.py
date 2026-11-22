@@ -358,6 +358,11 @@ def primary_macros(est: Estimates) -> dict:
         m["primarySocialFalseAlarmRate"] = fmt_stat(
             float((sc["false_alarm_rate"] * sc["out_group_answered"]).sum()) / tot("out_group_answered")
         )
+        # The same two rates within each social condition
+        for _, r in sc.iterrows():
+            cond = condition_macro_name(r["condition"])
+            m[f"primarySocialHitRate{cond}"] = fmt_stat(r["hit_rate"])
+            m[f"primarySocialFalseAlarmRate{cond}"] = fmt_stat(r["false_alarm_rate"])
 
     # The Jaccard robustness reruns
     m.update(contrast_macros("primaryHOneJaccard", est.row("primary/h1_h2", analysis="h1_h2_jaccard", term="H1_sep_vs_mixed")))

@@ -124,6 +124,7 @@ def test_the_three_files_are_built_from_the_tables_and_skip_what_is_missing(tmp_
         "hypothesis": ["H1", "H3a"], "computed": [False, True], "bf10": [float("nan"), 0.37], "warnings": [float("nan")] * 2,
     }))
     write(tmp_path, "primary/h4_social_components", pd.DataFrame({
+        "condition": ["social_mixed", "social_first"],
         "opportunities": [100, 200], "in_group_opportunities": [50, 100], "out_group_opportunities": [50, 100],
         "on_time": [90, 190], "scored": [100, 200], "hit_rate": [0.8, 0.9], "in_group_answered": [40, 80],
         "false_alarm_rate": [0.1, 0.2], "out_group_answered": [50, 100],
