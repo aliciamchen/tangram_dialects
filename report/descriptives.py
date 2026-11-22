@@ -17,6 +17,7 @@ Tests: report/test_descriptives.py
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 import numpy as np
@@ -104,8 +105,15 @@ def load_tables(dirs) -> dict:
         if (dirs.model_inputs / "ingroup_advantage.csv").exists() else pd.DataFrame(),
         "classified": pd.read_csv(dirs.classifier / CLASSIFIED_FILE, low_memory=False)
         if (dirs.classifier / CLASSIFIED_FILE).exists() else pd.DataFrame(),
+        "excluded_games": excluded_games(dirs.raw / "manifest.json"),
     }
     return tables
+
+
+def excluded_games(manifest: Path) -> list:
+    """The games the combine step dropped whole because `exclude_games.txt` lists them, as its manifest records them:
+    in the full sample, the games with a participant who had already played a full game."""
+    return json.loads(manifest.read_text()).get("excluded_games", []) if manifest.exists() else []
 
 
 # ── Attrition ────────────────────────────────────────────────
@@ -424,6 +432,7 @@ def overview_macros(t: dict) -> dict:
         "overviewNGamesThreeGroups": int(status["three_groups"].sum()),
         "overviewNGamesRanToCompletion": int(status["ran_to_completion"].sum()),
         "overviewNDropouts": len(t["dropouts"]),
+        "overviewNGamesExcluded": len(t.get("excluded_games", [])),
         **session_minutes_macros(t["players"], t["games"]),
         **reshuffle_macros(trials),
         "overviewNQuizFailed": quiz_failures(t["dropouts"]),
