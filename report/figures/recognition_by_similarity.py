@@ -27,20 +27,19 @@ import pandas as pd
 from report.bootstrap import bootstrap_mean
 from report.figures._common import (
     GUESS_CHANCE,
-    SOCIAL_CONDITIONS,
+    SAME_GROUP_LABEL,
     SPEAKER_LINESTYLES,
+    SPEAKER_MARKERS,
     SPEAKERS,
-    is_true,
+    group_judgments,
     numeric,
     panel_figure,
     phase1_conventions,
     read_table,
     reference_line,
-    social_guesses,
     utterance_embeddings,
 )
 from report.plot_style import (
-    BETWEEN_MARKER,
     INK,
     INTERVAL_LINE,
     MARKER_AREA,
@@ -49,7 +48,6 @@ from report.plot_style import (
     SQUARE_PANEL_AXES,
 )
 
-MARKERS = {"in_group": "o", "out_group": BETWEEN_MARKER}  # both filled: a hollow mark would read as Phase 2
 BINS = np.linspace(0.1, 1.0, 10)  # nine equal widths of similarity
 MIN_OBS = 30  # judgments a bin needs to be drawn
 MARGINS = dict(left=0.62, right=0.12, top=0.12, bottom=0.55)  # the y label, nothing, nothing, the two-line x label
@@ -58,12 +56,7 @@ MARGINS = dict(left=0.62, right=0.12, top=0.12, bottom=0.55)  # the y label, not
 def data(dirs) -> pd.DataFrame:
     utterances, embeddings = utterance_embeddings(dirs)
     conventions = phase1_conventions(utterances, embeddings)
-    guesses = social_guesses(dirs)
-    guesses = guesses[
-        is_true(guesses["onTime"]) & guesses["socialGuess"].notna() & guesses["condition"].isin(SOCIAL_CONDITIONS)
-    ].copy()
-    guesses["same"] = (guesses["socialGuess"] == "same_group").astype(float)
-    guesses["speaker"] = np.where(is_true(guesses["speakerWasSameGroup"]), "in_group", "out_group")
+    guesses = group_judgments(dirs)
     rounds = read_table(dirs, "trials.csv")[["gameId", "roundId", "trialNum"]].drop_duplicates()
     rounds["trialNum"] = numeric(rounds["trialNum"]).astype(int)
     described = utterances[["gameId", "trialNum", "playerId", "row"]].rename(columns={"playerId": "speakerId"})
@@ -92,7 +85,7 @@ def plot(df: pd.DataFrame):
         s = df[df["speaker"] == speaker].sort_values("x")
         ax.plot(s["x"], s["value"], color=INK, linestyle=SPEAKER_LINESTYLES[speaker], zorder=2, **MEAN_LINE)
         ax.vlines(s["x"], s["lower"], s["upper"], color=INK, zorder=3, **INTERVAL_LINE)
-        marker = MARKERS[speaker]
+        marker = SPEAKER_MARKERS[speaker]
         ax.scatter(s["x"], s["value"], color=INK, marker=marker, zorder=4, **{**PHASE_POINT, "s": PHASE_POINT["s"] * MARKER_AREA[marker]})
     reference_line(ax, GUESS_CHANCE, "chance", side="left")  # the out-group curve crosses the line at the right
     ax.set_xlim(BINS[0], BINS[-1])
@@ -100,5 +93,5 @@ def plot(df: pd.DataFrame):
     ax.set_ylim(0, 1)
     ax.set_yticks([0, 0.5, 1])
     ax.set_xlabel("Similarity to the listener's\nown group's convention")
-    ax.set_ylabel("Share answering “same group”")
+    ax.set_ylabel(SAME_GROUP_LABEL)
     return fig

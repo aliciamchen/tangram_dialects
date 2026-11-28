@@ -108,6 +108,7 @@ from report.descriptives import utterances_file
 from report.inferential import read_estimates
 from report.plot_style import (
     BETWEEN_LINESTYLE,
+    BETWEEN_MARKER,
     CI_ALPHA,
     CONDITION_COLORS,
     CONDITION_LABELS,
@@ -146,7 +147,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SOCIAL_CONDITIONS = ["social_mixed", "social_first"]  # the conditions whose listeners also judge the speaker's group
 SPEAKERS = ["in_group", "out_group"]  # a Phase 2 speaker from the listener's original group, or from another
 SPEAKER_LINESTYLES = {"in_group": "-", "out_group": BETWEEN_LINESTYLE}
+SPEAKER_MARKERS = {"in_group": "o", "out_group": BETWEEN_MARKER}  # where the lines carry points; both filled, since a hollow mark would read as Phase 2
 GUESS_CHANCE = 0.5  # a listener answering at random says "same group" on half the trials
+SAME_GROUP_LABEL = "Share answering “same group”"  # the y label the panels of group judgments share
 GAME_COLUMN_SEED = 20261101  # the jitter of a column of game points, seeded so that the PDF reproduces
 
 
@@ -252,6 +255,17 @@ def social_guesses(dirs) -> pd.DataFrame:
     for col in ("gameBlock", "block"):
         g[col] = numeric(g[col]).astype(int)
     return in_conditions(g)
+
+
+def group_judgments(dirs) -> pd.DataFrame:
+    """The group judgments made in time, which only the two social conditions have: `same` is 1 where the
+    listener answered "same group", and `speaker` says whether the speaker was from the listener's original
+    group (SPEAKERS), so that the mean of `same` is the hit rate for one kind and the false-alarm rate for the other."""
+    g = social_guesses(dirs)
+    g = g[is_true(g["onTime"]) & g["socialGuess"].notna()].copy()
+    g["same"] = (g["socialGuess"] == "same_group").astype(float)
+    g["speaker"] = np.where(is_true(g["speakerWasSameGroup"]), "in_group", "out_group")
+    return g
 
 
 # ── Restrictions ─────────────────────────────────────────────
@@ -375,7 +389,7 @@ def _spread(positions, heights) -> np.ndarray:
 
 def label_lines(
     ax, table: pd.DataFrame, key: str, values, labels: dict, colors: dict, side: str = "right",
-    x: str = "gameBlock", y: str = "value",
+    x: str = "gameBlock", y: str = "value", shifts: dict | None = None, gap: float = 4,
 ) -> None:
     """Each line's name beside its end, in place of a legend.
 
@@ -384,8 +398,11 @@ def label_lines(
     and the end is the row with the largest `x` (the smallest for side "left"),
     so a table with one row per series names points. Labels that would collide
     are pushed apart vertically, keeping the order of the lines, a label of two
-    lines taking the room of two, and the stack is kept inside the axes. Call
-    it after the y limits are final.
+    lines taking the room of two, and the stack is kept inside the axes. A name
+    starts `gap` points from its line's end; where the lines' marks are dodged
+    (dodge()), `shifts` gives each line's dodge in points, so that the name
+    keeps that distance from its own mark. Call it after the y limits are
+    final.
     """
     summary = table[table["level"] == "condition"]
     ends = {}
@@ -403,8 +420,9 @@ def label_lines(
     placed = placed - max(0.0, (placed + heights / 2).max() - top)
     placed = placed + max(0.0, bottom - (placed - heights / 2).min())
     for (v, xy), y0, y1 in zip(ends.items(), anchors, placed):
+        shift = shifts[v] if shifts else 0.0
         ax.annotate(
-            labels[v], xy=xy, xycoords="data", xytext=(4 if side == "right" else -4, y1 - y0),
+            labels[v], xy=xy, xycoords="data", xytext=(shift + gap if side == "right" else shift - gap, y1 - y0),
             textcoords="offset points", ha="left" if side == "right" else "right", va="center",
             fontsize=size, color=_label_color(colors[v]), annotation_clip=False,
         )

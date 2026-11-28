@@ -1,5 +1,5 @@
 """Where Phase 2 descriptions stand relative to what the groups said at the
-end of Phase 1, four panels from two measures. For the first two panels a
+end of Phase 1, five panels from two measures. For the first two panels a
 group's convention for a tangram is the mean embedding of its members' final
 Phase 1 descriptions of it, and every Phase 2 description is scored by its
 cosine similarity to its own group's convention and to each other group's.
@@ -15,7 +15,7 @@ borrowed: the share of descriptions closer to another group's convention
 than to the speaker's own, by block, drawn the same way. In refer_separated, whose groups never
 meet, the share is the floor the measure has when nothing is borrowed.
 
-The two outcome panels score a Phase 2 description by its group specificity,
+The three outcome panels score a Phase 2 description by its group specificity,
 the game-level contrast applied to one description: its mean cosine
 similarity to its speaker's groupmates' end-of-Phase-1 descriptions of the
 tangram minus its mean similarity to the other groups' members'. The
@@ -26,20 +26,29 @@ pairs different speakers only. The score is therefore on the endpoint's
 scale: its mean over a game's end-of-Phase-1 descriptions tracks the game's
 coefficient.
 
-outcomes: in the two social conditions pooled, what happened to a
-description as a function of its group specificity, the descriptions cut
+outcomes: in the two social conditions pooled, how well a description was
+understood as a function of its group specificity, the descriptions cut
 into thirds by it, low, middle and high: the share of in-group listeners who
-selected the target (solid), of out-group listeners who did (dashed, the
-in-group/out-group convention), and of listeners who judged the speaker's
-group correctly, each a point with its bootstrap interval over games, the
-three series dodged by points within a third. In-group comprehension and
-recognition rise with specificity while out-group comprehension falls: the
-tradeoff a group-specific description makes, as one scissors shape.
+selected the target (solid) and of out-group listeners who did (dashed, the
+in-group/out-group convention), each a point with its bootstrap interval
+over games, the two series dodged by points within a third. In-group
+comprehension rises with specificity while out-group comprehension falls:
+the tradeoff a group-specific description makes, as one scissors shape.
 
 outcomes_refer_mixed: the same for refer_mixed, the one mixed condition
-without the social task, so with the in-group and out-group lines only. Its
-descriptions are cut at the social descriptions' thirds, so that low, middle
-and high mean the same specificity in both panels.
+without the social task. Its descriptions are cut at the social
+descriptions' thirds, so that low, middle and high mean the same specificity
+in every outcome panel.
+
+outcomes_recognition: over the same thirds in the two social conditions, the
+share of group judgments made in time that answer "same group"
+(group_judgments()), by listeners from the speaker's group (solid, circles:
+the hit rate) and by listeners from another group (dashed, triangles: the
+false-alarm rate), with chance at one half. The more group-specific a
+description, the more often its own group takes its speaker for one of
+theirs and the less often another group does. It shares its y axis with the
+other panels of group judgments (group_recognition.py,
+recognition_by_similarity.py).
 
 A game's per-block value rests on at most eighteen descriptions, so its line
 is noisy; the y ranges hold every game's line. Both measures are descriptive;
@@ -51,7 +60,9 @@ or that has no other group's convention to compare with; the outcome panels
 leave out one with no groupmate's or no other group's end-of-Phase-1
 description of the tangram. The panels are placed by hand in
 the article in the square plotting area of the Phase 2 panels, carry no
-letter or title, and leave the game counts to the caption."""
+letter or title, and leave the game counts to the caption. The two
+comprehension panels name their listeners beside the line ends; the
+recognition panel, like the other panels of group judgments, names nothing."""
 
 from __future__ import annotations
 
@@ -60,15 +71,21 @@ import pandas as pd
 
 from report.bootstrap import bootstrap_mean
 from report.figures._common import (
+    GUESS_CHANCE,
+    SAME_GROUP_LABEL,
     SOCIAL_CONDITIONS,
+    SPEAKER_LINESTYLES,
+    SPEAKER_MARKERS,
+    SPEAKERS,
     dodge,
     draw_trajectory,
+    group_judgments,
     is_true,
     label_lines,
     listener_trials,
     panel_figure,
     phase1_conventions,
-    social_guesses,
+    reference_line,
     trajectory_table,
     utterance_embeddings,
 )
@@ -78,6 +95,7 @@ from report.plot_style import (
     GROUP_ORDER,
     INK,
     INTERVAL_LINE,
+    MARKER_AREA,
     MEAN_LINE,
     PHASE2_RANGE,
     PHASE2_TICKS,
@@ -87,18 +105,16 @@ from report.plot_style import (
 
 ANCHORS = ["own", "other"]
 ANCHOR_LINESTYLES = {"own": "-", "other": BETWEEN_LINESTYLE}
-OUTCOMES = ["in_group", "recognized", "out_group"]
-OUTCOME_WORDS = {
-    "in_group": "understood by\nin-group listener",
-    "recognized": "group judged\ncorrectly",
-    "out_group": "understood by\nout-group listener",
-}
-OUTCOME_COLORS = {o: INK for o in OUTCOMES}
-OUTCOME_LINESTYLES = {"in_group": "-", "recognized": "-", "out_group": BETWEEN_LINESTYLE}
-OUTCOME_DODGE = {"in_group": -1.6, "recognized": 0.0, "out_group": 1.6}  # points, the three series side by side within a third
+# An outcome panel's two series are SPEAKERS, a listener and a speaker from the same original group
+# or from different ones, which the comprehension panels name from the description's side
+LISTENER_WORDS = {"in_group": "in-group\nlistener", "out_group": "out-group\nlistener"}
+LISTENER_COLORS = {speaker: INK for speaker in SPEAKERS}
+LISTENER_DODGE = {"in_group": -1.6, "out_group": 1.6}  # points, the two series side by side within a third
+NAME_GAP = 5.6  # points from a mark's center to its listener's name, clear of the mark
+CIRCLES = {speaker: "o" for speaker in SPEAKERS}  # the comprehension panels' marks, their lines being named
 THIRDS = ["low", "middle", "high"]
 MARGINS = dict(left=0.62, right=0.12, top=0.12, bottom=0.42)  # the y label, nothing, nothing, the x axis
-OUTCOME_MARGINS = dict(left=0.62, right=1.05, top=0.12, bottom=0.42)  # the two-line names need more room
+OUTCOME_MARGINS = dict(left=0.62, right=1.05, top=0.12, bottom=0.42)  # the listeners' two-line names beside the line ends
 KEYS = ["gameId", "speakerId", "target", "gameBlock", "condition"]
 
 
@@ -148,32 +164,29 @@ def _specificity(utterances: pd.DataFrame, embeddings: np.ndarray) -> pd.DataFra
 
 
 def _outcomes(dirs, specificity: pd.DataFrame) -> pd.DataFrame:
-    """Each outcome's share by third of group specificity, with its bootstrap interval over games, for
-    the social conditions pooled (panel `outcomes`) and for refer_mixed (`outcomes_refer_mixed`);
-    `x` is the third's position, 0 to 2. The thirds are cut on the social descriptions and the
-    outer edges left open, so every refer_mixed description falls in one."""
+    """Each outcome's share by third of group specificity and by listener (`speaker`, in SPEAKERS),
+    with its bootstrap interval over games: the target selected, for the social conditions pooled
+    (panel `outcomes`) and for refer_mixed (`outcomes_refer_mixed`), and "same group" answered, for
+    the social conditions (`outcomes_recognition`); `x` is the third's position, 0 to 2. The thirds
+    are cut on the social descriptions and the outer edges left open, so every refer_mixed
+    description falls in one."""
     trials = listener_trials(dirs, phase=2)
-    trials["in_group"] = is_true(trials["inGroupSpeaker"])
-    guesses = social_guesses(dirs)
+    trials["speaker"] = np.where(is_true(trials["inGroupSpeaker"]), "in_group", "out_group")
     social = specificity[specificity["condition"].isin(SOCIAL_CONDITIONS)]
     edges = social["specificity"].quantile(np.linspace(0, 1, len(THIRDS) + 1)).to_numpy().copy()
     edges[0], edges[-1] = -np.inf, np.inf
     binned = specificity.assign(bin=pd.cut(specificity["specificity"], edges, labels=False))
-    social_trials = trials[trials["condition"].isin(SOCIAL_CONDITIONS)]
-    refer_trials = trials[trials["condition"] == "refer_mixed"]
-    series = {
-        ("outcomes", "in_group"): social_trials[social_trials["in_group"]],
-        ("outcomes", "recognized"): guesses[guesses["condition"].isin(SOCIAL_CONDITIONS)],
-        ("outcomes", "out_group"): social_trials[~social_trials["in_group"]],
-        ("outcomes_refer_mixed", "in_group"): refer_trials[refer_trials["in_group"]],
-        ("outcomes_refer_mixed", "out_group"): refer_trials[~refer_trials["in_group"]],
+    panels = {  # the listener rows of each panel and the outcome whose share it shows
+        "outcomes": (trials[trials["condition"].isin(SOCIAL_CONDITIONS)], "correct"),
+        "outcomes_refer_mixed": (trials[trials["condition"] == "refer_mixed"], "correct"),
+        "outcomes_recognition": (group_judgments(dirs), "same"),
     }
     rows = []
-    for (panel, name), part in series.items():
+    for panel, (part, outcome) in panels.items():
         joined = part.merge(binned[KEYS + ["bin"]], on=KEYS)
-        for b, cell in joined.groupby("bin"):
-            est = bootstrap_mean(cell, "correct")
-            rows.append({"panel": panel, "series": name, "bin": int(b), "x": int(b), "value": est.mean,
+        for (speaker, b), cell in joined.groupby(["speaker", "bin"]):
+            est = bootstrap_mean(cell, outcome)
+            rows.append({"panel": panel, "speaker": speaker, "bin": int(b), "x": int(b), "value": est.mean,
                          "lower": est.lower, "upper": est.upper, "n_games": est.n_games, "n_obs": est.n_obs,
                          "level": "condition"})
     return pd.DataFrame(rows)
@@ -196,8 +209,9 @@ def plot(df: pd.DataFrame) -> dict:
     return {
         "similarity": _similarity(df[df["panel"] == "similarity"]),
         "borrowed": _borrowed(df[df["panel"] == "borrowed"]),
-        "outcomes": _plot_outcomes(df[df["panel"] == "outcomes"], OUTCOMES),
-        "outcomes_refer_mixed": _plot_outcomes(df[df["panel"] == "outcomes_refer_mixed"], ["in_group", "out_group"]),
+        "outcomes": _comprehension(df[df["panel"] == "outcomes"]),
+        "outcomes_refer_mixed": _comprehension(df[df["panel"] == "outcomes_refer_mixed"]),
+        "outcomes_recognition": _recognition(df[df["panel"] == "outcomes_recognition"]),
     }
 
 
@@ -222,25 +236,43 @@ def _borrowed(table: pd.DataFrame):
     return fig
 
 
-def _plot_outcomes(table: pd.DataFrame, series: list[str]):
-    """The outcome shares over the thirds of group specificity, each series named beside its right end.
-
-    Two of the lines are alike in color and style, so their names stay on the
-    panel; these are the panels that name their lines."""
-    fig, ax = panel_figure(axes=SQUARE_PANEL_AXES, **OUTCOME_MARGINS)
-    for name in series:
-        s = table[table["series"] == name].sort_values("x")
-        shift = dodge(ax, OUTCOME_DODGE[name])
-        ax.plot(s["x"], s["value"], color=OUTCOME_COLORS[name], linestyle=OUTCOME_LINESTYLES[name], zorder=2,
-                transform=shift, **MEAN_LINE)
-        ax.vlines(s["x"], s["lower"], s["upper"], color=OUTCOME_COLORS[name], zorder=3, transform=shift, **INTERVAL_LINE)
-        ax.scatter(s["x"], s["value"], color=OUTCOME_COLORS[name], zorder=4, transform=shift, **PHASE_POINT)
+def _draw_thirds(ax, table: pd.DataFrame, markers: dict) -> None:
+    """The two listeners' shares over the thirds of group specificity, each a point with its interval,
+    in-group solid and out-group dashed, dodged by points within a third."""
+    for speaker in SPEAKERS:
+        s = table[table["speaker"] == speaker].sort_values("x")
+        shift = dodge(ax, LISTENER_DODGE[speaker])
+        marker = markers[speaker]
+        ax.plot(s["x"], s["value"], color=INK, linestyle=SPEAKER_LINESTYLES[speaker], zorder=2, transform=shift, **MEAN_LINE)
+        ax.vlines(s["x"], s["lower"], s["upper"], color=INK, zorder=3, transform=shift, **INTERVAL_LINE)
+        ax.scatter(s["x"], s["value"], color=INK, marker=marker, zorder=4, transform=shift,
+                   **{**PHASE_POINT, "s": PHASE_POINT["s"] * MARKER_AREA[marker]})
     ax.set_xlim(-0.4, len(THIRDS) - 0.6)
     ax.set_xticks(range(len(THIRDS)))
     ax.set_xticklabels(THIRDS)
+    ax.set_xlabel("Group specificity of description")
+
+
+def _comprehension(table: pd.DataFrame):
+    """The share of listeners who selected the target, each listener named beside its line's right
+    end: these are the panels that name their lines."""
+    fig, ax = panel_figure(axes=SQUARE_PANEL_AXES, **OUTCOME_MARGINS)
+    _draw_thirds(ax, table, CIRCLES)
     ax.set_ylim(0.4, 1.0)
     ax.set_yticks([0.4, 0.6, 0.8, 1.0])
-    label_lines(ax, table, "series", series, OUTCOME_WORDS, OUTCOME_COLORS, x="x", y="value")
-    ax.set_xlabel("Group specificity of description")
-    ax.set_ylabel("Share of listener trials")
+    label_lines(ax, table, "speaker", SPEAKERS, LISTENER_WORDS, LISTENER_COLORS, x="x", y="value",
+                shifts=LISTENER_DODGE, gap=NAME_GAP)
+    ax.set_ylabel("Referential accuracy")
+    return fig
+
+
+def _recognition(table: pd.DataFrame):
+    """The share answering "same group", hits with circles and false alarms with triangles, on the
+    axis of the other panels of group judgments and, like them, with no names."""
+    fig, ax = panel_figure(axes=SQUARE_PANEL_AXES, **MARGINS)
+    _draw_thirds(ax, table, SPEAKER_MARKERS)
+    reference_line(ax, GUESS_CHANCE, "chance")
+    ax.set_ylim(0, 1)
+    ax.set_yticks([0, 0.5, 1])
+    ax.set_ylabel(SAME_GROUP_LABEL)
     return fig

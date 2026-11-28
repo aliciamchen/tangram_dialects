@@ -1,8 +1,9 @@
 """Group recognition in Phase 2 of the two social conditions, two panels.
 
-By block: the share of speakers whom listeners judged to be from their own
-original group, split by whether the speaker was (solid: the hit rate) or was
-not (dashed: the false-alarm rate), over the judgments made in time, every
+By block: the share of judgments answering "same group", the listener taking
+the speaker to be from their own original group, split by whether the speaker
+was (solid: the hit rate) or was not (dashed: the false-alarm rate), over the
+judgments made in time (group_judgments()), every
 game a thin line behind its condition's mean and bootstrap interval, with
 chance, a listener answering at random, at one half. The gap between the two bundles is
 how well listeners told the groups apart.
@@ -24,11 +25,11 @@ only the games the rerun keeps, for the SI's version of the block panel
 
 from __future__ import annotations
 
-import numpy as np
 import pandas as pd
 
 from report.figures._common import (
     GUESS_CHANCE,
+    SAME_GROUP_LABEL,
     SOCIAL_CONDITIONS,
     SPEAKER_LINESTYLES,
     SPEAKERS,
@@ -37,7 +38,7 @@ from report.figures._common import (
     draw_scatter,
     draw_trajectory,
     game_means,
-    is_true,
+    group_judgments,
     keep_games,
     panel_figure,
     reference_line,
@@ -53,10 +54,9 @@ MARGINS = dict(left=0.62, right=0.12, top=0.12, bottom=0.42)  # the y label, not
 
 
 def data(dirs, restriction: str | None = None) -> pd.DataFrame:
-    guesses = keep_games(social_guesses(dirs), restricted_games(dirs, restriction))
-    guesses["speaker"] = np.where(is_true(guesses["speakerWasSameGroup"]), "in_group", "out_group")
-    judged = guesses[is_true(guesses["onTime"]) & guesses["socialGuess"].notna()].copy()
-    judged["same"] = (judged["socialGuess"] == "same_group").astype(float)
+    kept = restricted_games(dirs, restriction)
+    guesses = keep_games(social_guesses(dirs), kept)
+    judged = keep_games(group_judgments(dirs), kept)
     by_block = [
         trajectory_table(part, "same", "by_block", SOCIAL_CONDITIONS).assign(speaker=speaker)
         for speaker, part in judged.groupby("speaker")
@@ -89,7 +89,7 @@ def _by_block(table: pd.DataFrame):
     ax.set_xticks(PHASE2_TICKS)
     ax.set_ylim(0, 1)
     reference_line(ax, GUESS_CHANCE, "chance")
-    ax.set_ylabel("Share judged in-group")
+    ax.set_ylabel(SAME_GROUP_LABEL)
     return fig
 
 
