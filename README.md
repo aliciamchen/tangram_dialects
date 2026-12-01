@@ -27,6 +27,36 @@ The analyses are R scripts in `stats/`, one per preregistered analysis, grouped 
 
 Each part has its own documentation. [`data/README.md`](data/README.md) describes the layout of a dataset and every column of its tables. The header of `stats/config.R` describes how the analysis scripts are built, and the docstring of `report/figures/__init__.py` the contract a figure module follows. [`experiment/README.md`](experiment/README.md) covers running, testing and deploying the game, [`operations/procedures.md`](operations/procedures.md) how the Prolific sessions were run, and [`simulations/power_analysis/README.md`](simulations/power_analysis/README.md) the sample-size justification. `make help` lists every target.
 
+## Where each analysis is
+
+Every analysis takes the same path: a script in `stats/` reads tables of the dataset, fits its model and writes what it estimated to `results/estimates/`, and the header of the script states the model and the prediction it tests. The table follows that path for each analysis, named as the preregistration names it. A model that more than one script fits has a single fitting function in `stats/R/`, which is why the sensitivity analyses and the Bayes factors are computed on the same models as the primary tests. In the last two columns, a path under `tables/`, `measures/` or `model_inputs/` is in `data/full/`, and a path under `checks/`, `primary/`, `secondary/` or `exploratory/` is in `results/estimates/`. The content-word versions of H1 to H3b, the preregistered check on the similarity measure, are rows of the same estimates tables as the tests.
+
+| Analysis | Script in `stats/` | Model in `stats/R/` | Reads | Writes |
+|---|---|---|---|---|
+| Group specificity of each game at the end of each phase, the outcome of H1, H2 and H3a | `primary/group_specificity.R` | `game_specificity_table()` in `group_specificity.R` | `measures/pairwise_similarities.csv` | `primary/group_specificity.csv` |
+| H1 and H2: Phase 2 group specificity by condition | `primary/h1_h2.R` | `fit_h12()` in `contrasts.R` | `primary/group_specificity.csv` | `primary/h1_h2.csv` |
+| H3a: Phase 1 group specificity when the social goal is anticipated | `primary/h3a.R` | `fit_h3a()` in `contrasts.R` | `primary/group_specificity.csv` | `primary/h3a.csv` |
+| H3b: convergence rate and early alignment in Phase 1 | `primary/h3b.R` | `fit_h3b()` in `convergence.R` | `model_inputs/within_group_block_means.csv` | `primary/h3b.csv` |
+| H3c: concreteness, lexical uniqueness and word frequency at the end of Phase 1 | `primary/h3c.R` | `fit_h3c()` in `properties.R` | `model_inputs/final_phase_properties.csv` | `primary/h3c.csv` |
+| H4a and H4b: social-identification and referential accuracy in Phase 2 | `primary/h4.R` | `H4_FORMULA` and `h4_specs()` in `contrasts.R` | `tables/social_guesses.csv`, `tables/trials.csv` | `primary/h4.csv` |
+| Components of social-identification accuracy: hit and false-alarm rates | `primary/h4.R` | none, a description | `tables/social_guesses.csv` | `primary/h4_social_components.csv` |
+| Bayes factors for H1, H2, H3a, H4a and H4b | `primary/bayes_factors.R` | `bayes_factors.R`, on the models above | as those tests | `primary/bayes_factors.csv` |
+| Sensitivity analyses of the primary tests | `primary/robustness.R` | the functions above | as those tests | `primary/robustness.csv` |
+| Convention-formation checks: description length, accuracy and adjacent similarity over Phase 1 | `checks/convention_trends.R` | stated in the script | `tables/speaker_utterances_filtered.csv`, `tables/trials.csv`, `measures/adjacent_similarities.csv` | `checks/convention_trends.csv` |
+| Convention-formation check: Phase 1 group specificity against a permutation baseline | `checks/phase1_group_specificity.R` | `compute_group_specificity()` in `group_specificity.R` | `measures/pairwise_similarities.csv` | `checks/phase1_group_specificity.csv` |
+| Group specificity block by block | `checks/specificity_trajectory.R` | `block_specificity_table()` in `group_specificity.R` | `measures/block_pairwise_similarities.csv` | `checks/specificity_trajectory.csv` |
+| Dropout across conditions and the post-test survey | `checks/dropout_and_survey.R` | `differential_dropout_tests()` in `attrition.R`, and the survey tests in the script | `tables/players.csv`, `tables/games.csv`, `tables/exit_survey.csv` | `checks/dropout_and_survey.csv` |
+| Semantic change from Phase 1 to Phase 2 | `secondary/semantic_change.R` | stated in the script | `measures/phase_change_similarities.csv` | `secondary/semantic_change.csv` |
+| Referential accuracy in Phase 2 | `secondary/phase2_accuracy.R` | stated in the script | `tables/trials.csv` | `secondary/phase2_accuracy.csv` |
+| In-group against out-group referential accuracy | `secondary/ingroup_advantage.R` | stated in the script | `model_inputs/ingroup_advantage.csv` | `secondary/ingroup_advantage.csv` |
+| Social accuracy and group specificity | `secondary/specificity_vs_social_accuracy.R` | `fit_game_level()` in `contrasts.R` | `tables/social_guesses.csv`, `primary/group_specificity.csv` | `secondary/specificity_vs_social_accuracy.csv` |
+| Description length in Phase 2 | `secondary/phase2_length.R` | stated in the script | `tables/speaker_utterances_filtered.csv` | `secondary/phase2_length.csv` |
+| Exploratory utterance properties across the four conditions | `secondary/utterance_properties.R` | `fit_h3c()` in `properties.R` | `model_inputs/final_phase_properties.csv` | `secondary/utterance_properties.csv` |
+| Social-identification accuracy over Phase 2 blocks, not preregistered | `secondary/social_accuracy_trend.R` | stated in the script | `tables/social_guesses.csv` | `secondary/social_accuracy_trend.csv` |
+| Phase 2 group specificity in the two social conditions, not preregistered | `exploratory/social_phase2_specificity.R` | `fit_game_level()` in `contrasts.R` | `primary/group_specificity.csv` | `exploratory/social_phase2_specificity.csv` |
+
+Two generated tables carry the path on to the article. `results/macros/index.csv` has a row for every macro the manuscript can quote, with its value, the estimates table and the row of it that the value was read from, and the script that wrote that table; for a descriptive statistic it names the function of `report/descriptives.py` that computed it. `results/plots/index.csv` has a row for every panel, with the module in `report/figures/` that draws it, the data files the module read, and whether the Illustrator document that assembles the article's figures links the panel. `make report` rewrites both from what the code read as it ran, so neither can name a source the code did not use.
+
 ## Setup
 
 Node 20 and [Empirica](https://empirica.ly/) run the experiment. Python 3.11 or later with [uv](https://docs.astral.sh/uv/) and R 4.5 with renv run the analyses.

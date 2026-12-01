@@ -12,8 +12,8 @@ Each dataset is a directory `data/<name>/` with the same layout, defined once in
 | `data/<name>/model_inputs/` | `make data` | The aggregated tables the models are fit to |
 | `data/<name>/cache/` | `make estimates` | Fitted objects kept between runs: the permutation results, the brms fits and the H4 models that later scripts reuse; never committed |
 | `results/estimates/` | `make estimates` | One tidy estimates table per analysis script, with a `manifest.json` naming the script, the columns and the git commit that wrote each |
-| `results/macros/` | `make report` | The six macro files the manuscript reads |
-| `results/plots/` | `make report` | The figure panels, one PDF each, from which the article's figures are assembled in Illustrator |
+| `results/macros/` | `make report` | The six macro files the manuscript reads, and `index.csv`, which says for each macro where its value comes from |
+| `results/plots/` | `make report` | The figure panels, one PDF each, from which the article's figures are assembled in Illustrator, and `index.csv`, which says for each panel which module draws it and from which data files |
 
 The full sample is `data/full/`, which stays out of the repository until its public release, and `make smoke` writes a throwaway `data/smoke/`. A dataset other than `full` keeps its results inside its own directory, `data/<name>/results/`, so a trial run never touches the committed ones. In code, the layout supplies the paths, so none is typed:
 
