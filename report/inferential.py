@@ -37,7 +37,10 @@ unnoticed: the writer stops unless it is run with `--allow-removed`
 (report/stats_tex.py). Formatting
 every number here, after the models have run, means a change of rounding or
 wording costs seconds rather than a refit; the formatting rules themselves are
-in report/stats_tex.py.
+in report/stats_tex.py. Each macro is written with the estimates table and row
+it was read from (`from_row()`, or `from_rows()` for a summary over several
+rows), which results/macros/index.csv lists beside the script that wrote the
+table.
 
 Usage:
     uv run python -m report.inferential --dataset full
@@ -55,6 +58,7 @@ import pandas as pd
 
 from preprocessing.dataset_paths import add_dataset_argument, dataset_dirs
 from report.stats_tex import (
+    Macros,
     add_allow_removed_argument,
     check_unique_names,
     condition_macro_name,
@@ -93,8 +97,10 @@ class Estimates:
         self._tables: dict[str, pd.DataFrame] = {}
 
     def table(self, name: str) -> pd.DataFrame:
+        """The table `name`, which remembers its name (`attrs`) so that the rows picked from it can say where they are."""
         if name not in self._tables:
             self._tables[name] = read_estimates(self.dir, name)
+            self._tables[name].attrs["estimates"] = name
         return self._tables[name]
 
     def row(self, name: str, **where) -> pd.Series | None:
@@ -103,6 +109,7 @@ class Estimates:
 
 
 def pick_row(table: pd.DataFrame, **where) -> pd.Series | None:
+    """The one row of `table` matching every condition, or None when there is none; the row remembers its table and the conditions."""
     if table.empty:
         return None
     mask = pd.Series(True, index=table.index)
@@ -115,7 +122,36 @@ def pick_row(table: pd.DataFrame, **where) -> pd.Series | None:
         return None
     if len(hits) > 1:
         raise ValueError(f"{len(hits)} rows match {where}; expected one")
-    return hits.iloc[0]
+    return located(hits.iloc[0], table, where)
+
+
+# ── Where a macro's value was read ───────────────────────────
+# For results/macros/index.csv (report/stats_tex.py): a row read from an
+# estimates table carries the table's name and the column values that pick it
+# out, and the macros written from it take that as their source.
+
+
+def located(row: pd.Series, table: pd.DataFrame, where: dict) -> pd.Series:
+    """`row` of `table`, remembering the table's name and the column values in `where` that identify the row."""
+    row.attrs = {"estimates": table.attrs.get("estimates", ""), "row": ", ".join(f"{k}={v}" for k, v in where.items())}
+    return row
+
+
+def each_row(table: pd.DataFrame, *keys: str):
+    """The rows of an estimates table in file order, each remembering the table and its values of `keys`."""
+    for _, row in table.iterrows():
+        yield located(row, table, {key: row[key] for key in keys})
+
+
+def from_row(row: pd.Series, macros: dict) -> Macros:
+    """`macros`, with the estimates row they were written from as their source."""
+    return Macros(macros, source=row.attrs if row.attrs.get("estimates") else None)
+
+
+def from_rows(table: pd.DataFrame, macros: dict) -> Macros:
+    """`macros` that summarize several rows of an estimates table (a count, a mean), with the table as their source."""
+    name = table.attrs.get("estimates")
+    return Macros(macros, source={"estimates": name, "row": "summary over rows"} if name else None)
 
 
 def is_true(series: pd.Series) -> pd.Series:
@@ -134,24 +170,24 @@ def contrast_macros(prefix: str, r: pd.Series | None, digits: int = 3) -> dict:
     """Est, Lo, Hi and P of a contrast row; nothing for a missing row."""
     if r is None:
         return {}
-    return {
+    return from_row(r, {
         f"{prefix}Est": fmt_stat(r["estimate"], digits),
         f"{prefix}Lo": fmt_stat(r["lower"], digits),
         f"{prefix}Hi": fmt_stat(r["upper"], digits),
         f"{prefix}P": fmt_pval(r["p_value"]),
-    }
+    })
 
 
 def coef_macros(prefix: str, r: pd.Series | None, digits: int = 3) -> dict:
     """Est, SE, Stat (t or z, two decimals) and P of a coefficient row."""
     if r is None:
         return {}
-    return {
+    return from_row(r, {
         f"{prefix}Est": fmt_stat(r["estimate"], digits),
         f"{prefix}SE": fmt_stat(r["std_error"], digits),
         f"{prefix}Stat": fmt_stat(r["statistic"], 2),
         f"{prefix}P": fmt_pval(r["p_value"]),
-    }
+    })
 
 
 def statistic_macros(prefix: str, r: pd.Series | None) -> dict:
@@ -162,36 +198,36 @@ def statistic_macros(prefix: str, r: pd.Series | None) -> dict:
     df = r.get("df")
     if df is not None and not pd.isna(df) and math.isfinite(float(df)):
         out[f"{prefix}Df"] = fmt_df(df)
-    return out
+    return from_row(r, out)
 
 
 def cohens_d_macros(prefix: str, r: pd.Series | None) -> dict:
     """CohenD, CohenDLo and CohenDHi of an effect-size row (two decimals); nothing when it was not estimable."""
     if r is None or pd.isna(r.get("d")):
         return {}
-    return {
+    return from_row(r, {
         f"{prefix}CohenD": fmt_stat(r["d"], 2),
         f"{prefix}CohenDLo": fmt_stat(r["CI_low"], 2),
         f"{prefix}CohenDHi": fmt_stat(r["CI_high"], 2),
-    }
+    })
 
 
 def interval_macros(prefix: str, r: pd.Series | None, digits: int = 3) -> dict:
     """Lo and Hi of a row's 95% interval; nothing for a missing row or an interval not estimated."""
     if r is None or pd.isna(r.get("lower")) or pd.isna(r.get("upper")):
         return {}
-    return {f"{prefix}Lo": fmt_stat(r["lower"], digits), f"{prefix}Hi": fmt_stat(r["upper"], digits)}
+    return from_row(r, {f"{prefix}Lo": fmt_stat(r["lower"], digits), f"{prefix}Hi": fmt_stat(r["upper"], digits)})
 
 
 def or_macros(prefix: str, r: pd.Series | None) -> dict:
     """OR, ORLo and ORHi of a logistic coefficient row."""
     if r is None or pd.isna(r.get("odds_ratio")):
         return {}
-    return {
+    return from_row(r, {
         f"{prefix}OR": fmt_stat(r["odds_ratio"]),
         f"{prefix}ORLo": fmt_stat(r["or_lower"]),
         f"{prefix}ORHi": fmt_stat(r["or_upper"]),
-    }
+    })
 
 
 def htest_macros(prefix: str, r: pd.Series | None) -> dict:
@@ -204,7 +240,7 @@ def htest_macros(prefix: str, r: pd.Series | None) -> dict:
     if not pd.isna(r["df"]):
         out[f"{prefix}Df"] = count(r["df"])
     out[f"{prefix}P"] = fmt_pval(r["p_value"])
-    return out
+    return from_row(r, out)
 
 
 def bf_macro(prefix: str, r: pd.Series | None) -> dict:
@@ -214,23 +250,25 @@ def bf_macro(prefix: str, r: pd.Series | None) -> dict:
     if "warnings" in r.index and isinstance(r["warnings"], str) and r["warnings"].strip():
         print(f"  note: {prefix}BF is not written; its computation warned: {r['warnings']}")
         return {}
-    return {f"{prefix}BF": fmt_bf(r["bf10"])}
+    return from_row(r, {f"{prefix}BF": fmt_bf(r["bf10"])})
 
 
 # ── The three files ──────────────────────────────────────────
 
 
-def checks_macros(est: Estimates) -> dict:
-    m: dict = {}
+def checks_macros(est: Estimates) -> Macros:
+    m = Macros()
     trends = est.table("checks/convention_trends")
     length = pick_row(trends, analysis="length")
     accuracy = pick_row(trends, analysis="accuracy")
     adjacent = pick_row(trends, analysis="adjacent_similarity")
     if length is not None:
-        m["checksNGamesPooled"] = count(length["n_games"])
-        m["checksNUtterances"] = fmt_count(length["n_rows"])
+        m.update(from_row(length, {
+            "checksNGamesPooled": count(length["n_games"]),
+            "checksNUtterances": fmt_count(length["n_rows"]),
+        }))
     if accuracy is not None:
-        m["checksNListenerTrials"] = fmt_count(accuracy["n_rows"])
+        m.update(from_row(accuracy, {"checksNListenerTrials": fmt_count(accuracy["n_rows"])}))
     for prefix, trend in (("checksLength", length), ("checksAccuracy", accuracy), ("checksAdjacent", adjacent)):
         m.update(coef_macros(prefix, trend))
         m.update(statistic_macros(prefix, trend))
@@ -239,22 +277,24 @@ def checks_macros(est: Estimates) -> dict:
 
     gs = est.table("checks/phase1_group_specificity")
     if not gs.empty:
+        over_games = {}
         shared = is_true(gs["shared_phase1"])
         finite = gs["coefficient"].notna()
         shared_values = gs.loc[shared & finite, "coefficient"]
         if len(shared_values):
-            m["checksNGamesGS"] = int(len(shared_values))
-            m["checksMeanGS"] = fmt_stat(shared_values.mean())
-            m["checksMedianGS"] = fmt_stat(shared_values.median())
+            over_games["checksNGamesGS"] = int(len(shared_values))
+            over_games["checksMeanGS"] = fmt_stat(shared_values.mean())
+            over_games["checksMedianGS"] = fmt_stat(shared_values.median())
         has_p = gs["p_value"].notna()
         significant = gs["p_value"] < 0.05
-        m["checksNGamesPerm"] = int(has_p.sum())
-        m["checksNGamesSigGS"] = int(significant.sum())
-        m["checksNGamesPermShared"] = int((has_p & shared).sum())
-        m["checksNGamesSigGSShared"] = int((significant & shared).sum())
+        over_games["checksNGamesPerm"] = int(has_p.sum())
+        over_games["checksNGamesSigGS"] = int(significant.sum())
+        over_games["checksNGamesPermShared"] = int((has_p & shared).sum())
+        over_games["checksNGamesSigGSShared"] = int((significant & shared).sum())
         if "singular" in gs.columns:
-            m["checksNGamesFitGS"] = int(finite.sum())
-            m["checksNGamesSingularGS"] = int(is_true(gs["singular"]).sum())
+            over_games["checksNGamesFitGS"] = int(finite.sum())
+            over_games["checksNGamesSingularGS"] = int(is_true(gs["singular"]).sum())
+        m.update(from_rows(gs, over_games))
 
     tests = est.table("checks/dropout_and_survey")
     for analysis, prefix in (
@@ -268,23 +308,25 @@ def checks_macros(est: Estimates) -> dict:
     return m
 
 
-def primary_macros(est: Estimates) -> dict:
-    m: dict = {}
+def primary_macros(est: Estimates) -> Macros:
+    m = Macros()
     gs = est.table("primary/group_specificity")
     if not gs.empty:
         estimable = is_true(gs["estimable"])
         phase1 = set(gs.loc[estimable & (gs["window"] == "phase1_final"), "gameId"])
         phase2 = set(gs.loc[estimable & (gs["window"] == "phase2_final"), "gameId"])
-        m["primaryNGamesBothEndpoints"] = len(phase1 & phase2)
-        m["primaryNGamesPhaseOneEndpoint"] = len(phase1)
-        m["primaryNGameWindows"] = int(len(gs))
+        m.update(from_rows(gs, {
+            "primaryNGamesBothEndpoints": len(phase1 & phase2),
+            "primaryNGamesPhaseOneEndpoint": len(phase1),
+            "primaryNGameWindows": int(len(gs)),
+        }))
 
     # H1 and H2: the equal-weight OLS contrasts, their Bayes factors and the
     # inverse-variance rerun
     h1 = est.row("primary/h1_h2", analysis="h1_h2", term="H1_sep_vs_mixed")
     h2 = est.row("primary/h1_h2", analysis="h1_h2", term="H2_social_vs_mixed")
     if h1 is not None:
-        m["primaryNGamesHOneTwo"] = count(h1["n_games"])
+        m.update(from_row(h1, {"primaryNGamesHOneTwo": count(h1["n_games"])}))
     m.update(contrast_macros("primaryHOne", h1))
     m.update(contrast_macros("primaryHTwo", h2))
     m.update(statistic_macros("primaryHOne", h1))
@@ -301,7 +343,7 @@ def primary_macros(est: Estimates) -> dict:
     # H3a
     h3a = est.row("primary/h3a", analysis="h3a")
     if h3a is not None:
-        m["primaryNGamesHThreeA"] = count(h3a["n_games"])
+        m.update(from_row(h3a, {"primaryNGamesHThreeA": count(h3a["n_games"])}))
     m.update(contrast_macros("primaryHThreeA", h3a))
     m.update(statistic_macros("primaryHThreeA", h3a))
     m.update(cohens_d_macros("primaryHThreeA", est.row("primary/h3a_effect_sizes", contrast="social_first - social_mixed")))
@@ -348,21 +390,25 @@ def primary_macros(est: Estimates) -> dict:
     sc = est.table("primary/h4_social_components")
     if not sc.empty:
         tot = lambda col: float(sc[col].sum())  # noqa: E731
-        m["primaryNSocialOpportunities"] = fmt_count(tot("opportunities"))
-        m["primaryNSocialInGroup"] = fmt_count(tot("in_group_opportunities"))
-        m["primaryNSocialOutGroup"] = fmt_count(tot("out_group_opportunities"))
-        m["primarySocialOnTimeRate"] = fmt_stat(tot("on_time") / tot("scored"))
-        m["primarySocialHitRate"] = fmt_stat(
-            float((sc["hit_rate"] * sc["in_group_answered"]).sum()) / tot("in_group_answered")
-        )
-        m["primarySocialFalseAlarmRate"] = fmt_stat(
-            float((sc["false_alarm_rate"] * sc["out_group_answered"]).sum()) / tot("out_group_answered")
-        )
+        m.update(from_rows(sc, {
+            "primaryNSocialOpportunities": fmt_count(tot("opportunities")),
+            "primaryNSocialInGroup": fmt_count(tot("in_group_opportunities")),
+            "primaryNSocialOutGroup": fmt_count(tot("out_group_opportunities")),
+            "primarySocialOnTimeRate": fmt_stat(tot("on_time") / tot("scored")),
+            "primarySocialHitRate": fmt_stat(
+                float((sc["hit_rate"] * sc["in_group_answered"]).sum()) / tot("in_group_answered")
+            ),
+            "primarySocialFalseAlarmRate": fmt_stat(
+                float((sc["false_alarm_rate"] * sc["out_group_answered"]).sum()) / tot("out_group_answered")
+            ),
+        }))
         # The same two rates within each social condition
-        for _, r in sc.iterrows():
+        for r in each_row(sc, "condition"):
             cond = condition_macro_name(r["condition"])
-            m[f"primarySocialHitRate{cond}"] = fmt_stat(r["hit_rate"])
-            m[f"primarySocialFalseAlarmRate{cond}"] = fmt_stat(r["false_alarm_rate"])
+            m.update(from_row(r, {
+                f"primarySocialHitRate{cond}": fmt_stat(r["hit_rate"]),
+                f"primarySocialFalseAlarmRate{cond}": fmt_stat(r["false_alarm_rate"]),
+            }))
 
     # The Jaccard robustness reruns
     m.update(contrast_macros("primaryHOneJaccard", est.row("primary/h1_h2", analysis="h1_h2_jaccard", term="H1_sep_vs_mixed")))
@@ -377,7 +423,7 @@ def primary_macros(est: Estimates) -> dict:
     for restriction, suffix in (("complete_games", "Complete"), ("three_groups", "ThreeGroups")):
         h1r = pick_row(rr, restriction=restriction, analysis="h1_h2", term="H1_sep_vs_mixed")
         if h1r is not None:
-            m[f"primaryNGames{suffix}"] = count(h1r["n_games"])
+            m.update(from_row(h1r, {f"primaryNGames{suffix}": count(h1r["n_games"])}))
         m.update(contrast_macros(f"primaryHOne{suffix}", h1r))
         m.update(contrast_macros(f"primaryHTwo{suffix}", pick_row(rr, restriction=restriction, analysis="h1_h2", term="H2_social_vs_mixed")))
         m.update(contrast_macros(f"primaryHFourA{suffix}", pick_row(rr, restriction=restriction, analysis="h4a")))
@@ -402,7 +448,7 @@ def primary_macros(est: Estimates) -> dict:
     # The Phase 1 tests refit on the complete games of the two social conditions
     h3a_complete = pick_row(rr, restriction="complete_games", analysis="h3a")
     if h3a_complete is not None:
-        m["primaryNGamesSocialComplete"] = count(h3a_complete["n_games"])
+        m.update(from_row(h3a_complete, {"primaryNGamesSocialComplete": count(h3a_complete["n_games"])}))
     m.update(contrast_macros("primaryHThreeAComplete", h3a_complete))
     m.update(contrast_macros("primaryHThreeBComplete", pick_row(rr, restriction="complete_games", analysis="h3b_rate")))
     m.update(contrast_macros("primaryHThreeBBlockThreeComplete", pick_row(rr, restriction="complete_games", analysis="h3b_block3")))
@@ -411,12 +457,12 @@ def primary_macros(est: Estimates) -> dict:
 
     # Per-game fits at a variance boundary
     if not gs.empty and "singular" in gs.columns:
-        m["primaryNGameWindowsSingular"] = int((is_true(gs["singular"]) & is_true(gs["estimable"])).sum())
+        m.update(from_rows(gs, {"primaryNGameWindowsSingular": int((is_true(gs["singular"]) & is_true(gs["estimable"])).sum())}))
     return m
 
 
-def secondary_macros(est: Estimates) -> dict:
-    m: dict = {}
+def secondary_macros(est: Estimates) -> Macros:
+    m = Macros()
     m.update(contrast_macros("secondarySemanticSepVsMixed", est.row("secondary/semantic_change", term="sep_gt_mixed")))
     m.update(contrast_macros("secondarySemanticSocialVsMixed", est.row("secondary/semantic_change", term="social_gt_mixed")))
 
@@ -427,8 +473,8 @@ def secondary_macros(est: Estimates) -> dict:
         "social_gt_socialfirst": "secondaryAccSocialVsSocialFirst",
     }
     if not ordering.empty:
-        for _, r in ordering[ordering["analysis"] == "phase2_accuracy_ordering"].iterrows():
-            if r["term"] in prefixes:
+        for r in each_row(ordering, "analysis", "term"):
+            if r["analysis"] == "phase2_accuracy_ordering" and r["term"] in prefixes:
                 m.update(contrast_macros(prefixes[r["term"]], r))
     # The block slope averaged over the four conditions (log odds per block)
     block = pick_row(ordering, analysis="phase2_accuracy_block")
@@ -437,35 +483,39 @@ def secondary_macros(est: Estimates) -> dict:
 
     adv = est.row("secondary/ingroup_advantage", analysis="ingroup_advantage")
     if adv is not None:
-        m["secondaryIngroupListeners"] = fmt_count(adv["n_obs"])
-        m["secondaryIngroupGames"] = fmt_count(adv["n_games"])
+        m.update(from_row(adv, {
+            "secondaryIngroupListeners": fmt_count(adv["n_obs"]),
+            "secondaryIngroupGames": fmt_count(adv["n_games"]),
+        }))
     m.update(coef_macros("secondaryIngroupAdv", adv))
     m.update(contrast_macros("secondaryIngroupAmplify", est.row("secondary/ingroup_advantage", analysis="ingroup_advantage_amplification")))
     m.update(coef_macros("secondaryIngroupAdvMinFive", est.row("secondary/ingroup_advantage", analysis="ingroup_advantage_min_five")))
 
     sa = est.row("secondary/specificity_vs_social_accuracy", analysis="specificity_vs_social_accuracy")
     if sa is not None:
-        m.update({
+        m.update(from_row(sa, {
             "secondaryGsSocialEst": fmt_stat(sa["estimate"]),
             "secondaryGsSocialLo": fmt_stat(sa["lower"]),
             "secondaryGsSocialHi": fmt_stat(sa["upper"]),
             "secondaryGsSocialP": fmt_pval(sa["p_value"]),
             "secondaryGsSocialNGames": count(sa["n_games"]),
-        })
+        }))
     sa_wls = est.row("secondary/specificity_vs_social_accuracy", analysis="specificity_vs_social_accuracy_wls")
     if sa_wls is not None:
-        m.update({
+        m.update(from_row(sa_wls, {
             "secondaryGsSocialWlsEst": fmt_stat(sa_wls["estimate"]),
             "secondaryGsSocialWlsLo": fmt_stat(sa_wls["lower"]),
             "secondaryGsSocialWlsHi": fmt_stat(sa_wls["upper"]),
             "secondaryGsSocialWlsP": fmt_pval(sa_wls["p_value"]),
-        })
+        }))
 
     trend = est.row("secondary/social_accuracy_trend", analysis="social_accuracy_trend")
     m.update(coef_macros("secondarySocialAccBlock", trend))
     if trend is not None:
-        m["secondarySocialAccMean"] = fmt_stat(trend["outcome_mean"])
-        m["secondarySocialAccN"] = fmt_count(trend["n_scored"])
+        m.update(from_row(trend, {
+            "secondarySocialAccMean": fmt_stat(trend["outcome_mean"]),
+            "secondarySocialAccN": fmt_count(trend["n_scored"]),
+        }))
 
     # The block slope averaged over the four conditions (log words per block)
     length_block = est.row("secondary/phase2_length", analysis="phase2_length_block")
@@ -476,8 +526,8 @@ def secondary_macros(est: Estimates) -> dict:
     # moved away from the Phase 1 one, by condition
     switched = est.table("secondary/semantic_change_switched")
     if not switched.empty:
-        for _, r in switched.iterrows():
-            m[f"secondarySwitched{condition_macro_name(r['condition'])}"] = fmt_stat(r["prop_switched"])
+        for r in each_row(switched, "condition"):
+            m.update(from_row(r, {f"secondarySwitched{condition_macro_name(r['condition'])}": fmt_stat(r["prop_switched"])}))
     return m
 
 

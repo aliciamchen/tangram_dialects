@@ -7,6 +7,8 @@ summaries (counts, attrition, endpoint means, survey responses) and writes
 them as macros to results/macros/overview.tex, exploratory.tex and
 survey.tex. Nothing here fits a model; report/inferential.py writes the
 inferential files (checks, primary, secondary) from the estimates tables.
+A function that returns macros is marked `@computes_macros`, so that
+results/macros/index.csv names, for each macro, the function that computed it.
 
 Usage:
     uv run python -m report.descriptives --dataset full
@@ -41,7 +43,9 @@ from preprocessing.preprocessing import (
     read_technical_exclusions,
 )
 from report.stats_tex import (
+    Macros,
     add_allow_removed_argument,
+    computes_macros,
     condition_macro_name,
     fmt_count,
     fmt_stat,
@@ -257,6 +261,7 @@ def response_opportunities(trials: pd.DataFrame, social_guesses: pd.DataFrame) -
     return out.sort_values(["task", "phaseNum", "condition"]).reset_index(drop=True)
 
 
+@computes_macros
 def response_opportunity_macros(table: pd.DataFrame) -> dict:
     """One macro family per task, phase and condition, e.g. overviewRefPhaseOneReferSeparatedAccuracy."""
     macros = {}
@@ -280,6 +285,7 @@ def response_opportunity_macros(table: pd.DataFrame) -> dict:
 # ── Message classifier and screening flags ───────────────────
 
 
+@computes_macros
 def classifier_macros(messages: pd.DataFrame, classified: pd.DataFrame) -> dict:
     """How many speaker messages there are and how many the classifier labeled
     non-referential, which are the ones left out of the descriptions.
@@ -317,6 +323,7 @@ def length_flag_count(players: pd.DataFrame, games: pd.DataFrame) -> int | None:
 RESHUFFLE_COUNTS = ["reshuffleGroups", "reshuffleTrios", "reshuffleTriosOk", "reshufflePairs"]
 
 
+@computes_macros
 def reshuffle_macros(trials: pd.DataFrame) -> dict:
     """The groups the reshuffle formed in Phase 2 of the mixed conditions.
 
@@ -369,6 +376,7 @@ def condition_counts(t: dict) -> pd.DataFrame:
     return out[out["games"] > 0].reset_index(drop=True)
 
 
+@computes_macros
 def condition_count_macros(counts: pd.DataFrame) -> dict:
     """The per-condition counts as macros, e.g. overviewNGamesCompleteSocialMixed."""
     names = {
@@ -393,6 +401,7 @@ def condition_count_macros(counts: pd.DataFrame) -> dict:
 # ── Macros ───────────────────────────────────────────────────
 
 
+@computes_macros
 def overview_macros(t: dict) -> dict:
     games, players, trials = t["games"], t["players"], t["trials"]
     pa = player_attrition(players, games)
@@ -402,18 +411,18 @@ def overview_macros(t: dict) -> dict:
     excluded_rows = excluded_rows[_true(excluded_rows["excluded"])] if "excluded" in trials.columns else excluded_rows.iloc[0:0]
     without, speaker_trials = description_coverage(trials, t["speaker_utts"])
     listeners = trials[trials["role"] == "listener"]
-    by_condition = {}
+    macros = Macros()
     for _, r in description_coverage_by_condition(trials, t["speaker_utts"]).iterrows():
         cond = condition_macro_name(str(r["condition"]))
-        by_condition[f"overviewNNoDescription{cond}"] = fmt_count(r["without"])
-        by_condition[f"overviewPropNoDescription{cond}"] = fmt_stat(r["prop_without"], 3)
-    by_condition.update(condition_count_macros(condition_counts(t)))
-    by_condition.update(response_opportunity_macros(response_opportunities(trials, t["social_guesses"])))
-    by_condition.update(classifier_macros(t["messages"], t.get("classified", pd.DataFrame())))
+        macros[f"overviewNNoDescription{cond}"] = fmt_count(r["without"])
+        macros[f"overviewPropNoDescription{cond}"] = fmt_stat(r["prop_without"], 3)
+    macros.update(condition_count_macros(condition_counts(t)))
+    macros.update(response_opportunity_macros(response_opportunities(trials, t["social_guesses"])))
+    macros.update(classifier_macros(t["messages"], t.get("classified", pd.DataFrame())))
     flagged = length_flag_count(players, games)
     if flagged is not None:
-        by_condition["overviewNLengthFlagged"] = flagged
-    return by_condition | {
+        macros["overviewNLengthFlagged"] = flagged
+    macros.update({
         "overviewNExcludedParticipants": len(t["participant_exclusions"]),
         "overviewNExcludedTrialRows": len(excluded_rows),
         "overviewNTechnicalExclusions": len(t["technical_exclusions"]),
@@ -433,11 +442,14 @@ def overview_macros(t: dict) -> dict:
         "overviewNGamesRanToCompletion": int(status["ran_to_completion"].sum()),
         "overviewNDropouts": len(t["dropouts"]),
         "overviewNGamesExcluded": len(t.get("excluded_games", [])),
-        **session_minutes_macros(t["players"], t["games"]),
-        **reshuffle_macros(trials),
+    })
+    macros.update(session_minutes_macros(t["players"], t["games"]))
+    macros.update(reshuffle_macros(trials))
+    macros.update({
         "overviewNQuizFailed": quiz_failures(t["dropouts"]),
         "overviewNNoOpportunity": int((~_true(listeners["responseOpportunity"])).sum()),
-    }
+    })
+    return macros
 
 
 def count_words(texts: pd.Series) -> int:
@@ -446,6 +458,7 @@ def count_words(texts: pd.Series) -> int:
     return int(texts.fillna("").astype(str).str.split().str.len().sum())
 
 
+@computes_macros
 def session_minutes_macros(players: pd.DataFrame, games: pd.DataFrame) -> dict:
     """The median time in the game, in whole minutes, with the 10th and 90th
     percentiles, over the players of real games who have a recorded duration
@@ -464,6 +477,7 @@ def session_minutes_macros(players: pd.DataFrame, games: pd.DataFrame) -> dict:
     }
 
 
+@computes_macros
 def endpoint_macros(prefix: str, df: pd.DataFrame, value: str, digits: int = 3) -> dict:
     """The mean of a measure in its first and last observed game block, with the two block numbers and the observation count.
 
@@ -609,6 +623,7 @@ def listener_accuracy_at_phase2_ends(trials: pd.DataFrame) -> pd.DataFrame:
     return out.sort_values(["condition", "block", "listener_type"]).reset_index(drop=True)
 
 
+@computes_macros
 def specificity_measure_agreement(gs_by_game: pd.DataFrame, gs_by_game_jaccard: pd.DataFrame) -> dict:
     """The Pearson correlation between a game's group specificity estimated from
     the sentence embeddings and from content-word overlap (Jaccard), over the
@@ -644,6 +659,7 @@ def final_words_by_condition(speaker_utts: pd.DataFrame, phase: int) -> pd.DataF
     return out.sort_values("condition").reset_index(drop=True)
 
 
+@computes_macros
 def semantic_drift_macros(phase_change: pd.DataFrame) -> dict:
     """The baseline drift: how similar a refer_separated speaker's final Phase 2
     description of a tangram is to their final Phase 1 description, where no
@@ -664,10 +680,11 @@ def semantic_drift_macros(phase_change: pd.DataFrame) -> dict:
     }
 
 
+@computes_macros
 def exploratory_macros(t: dict) -> dict:
     trials, utts = t["trials"], t["speaker_utts"]
     listeners = trials[(trials["role"] == "listener") & pd.to_numeric(trials["correct"], errors="coerce").notna()]
-    macros = {}
+    macros = Macros()
     macros.update(endpoint_macros("exploratoryLength", utts, "uttLength", digits=2))
     macros.update(endpoint_macros("exploratoryAccuracy", listeners, "correct"))
     if not t["adjacent_sim"].empty and "gameBlock" in t["adjacent_sim"].columns:
@@ -750,6 +767,7 @@ def felt_human_flags(survey: pd.DataFrame, level: str = "game") -> pd.DataFrame:
     return said_no[said_no["said_no"] > 0]
 
 
+@computes_macros
 def survey_macros(t: dict) -> dict:
     games, players, survey = t["games"], t["players"], t["exit_survey"]
     real_players = players[players["gameId"].isin(games.loc[games["condition"].notna(), "gameId"])]
