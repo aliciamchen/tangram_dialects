@@ -117,8 +117,8 @@ INTERVAL_LINE = dict(linewidth=0.9)  # the arms of that cross
 CONDITION_MARKERS = {"refer_separated": "o", "refer_mixed": "s", "social_mixed": "^", "social_first": "D"}
 MARKER_AREA = {"o": 1.0, "s": 0.75, "^": 1.2, "D": 0.7}
 SHAPED_GAME_POINT = dict(GAME_POINT, s=12, alpha=0.35)  # a game point that carries a shape, large enough to read in print
-REFERENCE_GRAY = "#BFBFBF"  # a reference line and its label (chance, no change), set in the same light gray
-REFERENCE_LINE = dict(color=REFERENCE_GRAY, linewidth=0.75, linestyle=(0, (4, 2)))  # chance, zero, no effect: a thin dashed gray line
+REFERENCE_GRAY = "#CCCCCC"  # a reference line and its label (chance, no change), set in the same light gray
+REFERENCE_LINE = dict(color=REFERENCE_GRAY, linewidth=0.75, linestyle=(0, (4, 3)))  # chance, zero, no effect: a thin gray line of dashes set well apart
 BOUNDARY_LINE = REFERENCE_LINE  # the phase boundary, drawn like every other reference line
 DIRECT_LABEL_IN_COLOR = True  # a line's name in the line's color; False sets it in INK, as Nature's artwork guide asks
 BETWEEN_LINESTYLE = (0, (3, 1.5))  # between-group similarity where it shares a panel with within-group (solid) and the color carries the condition

@@ -107,7 +107,7 @@ ANCHORS = ["own", "other"]
 ANCHOR_LINESTYLES = {"own": "-", "other": BETWEEN_LINESTYLE}
 # An outcome panel's two series are SPEAKERS, a listener and a speaker from the same original group
 # or from different ones, which the comprehension panels name from the description's side
-LISTENER_WORDS = {"in_group": "in-group\nlistener", "out_group": "out-group\nlistener"}
+LISTENER_WORDS = {"in_group": "In-group\nlistener", "out_group": "Out-group\nlistener"}
 LISTENER_COLORS = {speaker: INK for speaker in SPEAKERS}
 LISTENER_DODGE = {"in_group": -1.6, "out_group": 1.6}  # points, the two series side by side within a third
 NAME_GAP = 5.6  # points from a mark's center to its listener's name, clear of the mark
