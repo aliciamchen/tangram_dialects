@@ -32,19 +32,38 @@ assembles into the article's figures in Illustrator; `make sync` copies
 the exports in figures/paper_files/, not these, into the manuscript's
 project.
 
+The runner also keeps results/plots/index.csv, one row per panel, for
+tracing a panel back to the code and the data: the panel's file, the module
+that draws it, the data files the module read while it ran (noted by the
+readers in _common.py), and whether the Illustrator document of the article's
+figures links the panel (`linked_panels()`). The exports do not say which
+figure a panel is in, so the index does not either.
+
 Tests: report/test_figures.py, report/test_figure_common.py
 """
 
 from __future__ import annotations
 
+import csv
 import importlib
+import os
 import pkgutil
+import re
+from datetime import datetime
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
 
+from preprocessing.dataset_paths import DEFAULT_DATASET, PROJECT_ROOT
 from report.plot_style import apply_style
+
+INDEX_FILE = "index.csv"
+INDEX_COLUMNS = ["panel", "module", "reads", "linked"]
+PAPER_FIGURES = PROJECT_ROOT / "figures" / "paper_files"  # the Illustrator exports the manuscript includes
+# In an export's metadata: a file the Illustrator document links, and when the export was saved
+LINKED_FILE = re.compile(rb"<stRef:filePath>[^<]*results/plots/([^<]+?\.pdf)</stRef:filePath>")
+SAVED_AT = re.compile(rb"<xmp:MetadataDate>([^<]+)</xmp:MetadataDate>")
 
 
 def figure_names() -> list[str]:
@@ -97,13 +116,67 @@ def run_figures(dirs, names: list[str] | None = None) -> list[Path]:
     unknown = sorted(set(selected) - set(figure_names()))
     if unknown:
         raise SystemExit(f"Error: no figure module named {', '.join(unknown)} in report/figures/")
-    written = []
+    from report.figures._common import FILES_READ
+
+    written, drawn = [], {}
     for name in selected:
         module = importlib.import_module(f"report.figures.{name}")
+        already_read = len(FILES_READ)
         pdfs = run_figure(module, dirs)
-        for pdf in pdfs if isinstance(pdfs, list) else [pdfs]:
+        pdfs = pdfs if isinstance(pdfs, list) else [pdfs]
+        drawn[name] = (pdfs, FILES_READ[already_read:])
+        for pdf in pdfs:
             print(f"Wrote {pdf}")
             written.append(pdf)
     if not written:
         print("No figure modules selected; nothing written.")
+        return written
+    print(f"Wrote {write_index(dirs, drawn)}")
     return written
+
+
+def linked_panels(exports_dir: Path = PAPER_FIGURES) -> set[str] | None:
+    """The panels the Illustrator document of the article's figures links, as paths under results/plots/.
+
+    Each export in figures/paper_files/ lists in its metadata the files the
+    whole document linked when the export was saved, not those of its own
+    figure, so the list of the most recently saved export is the document's
+    current one. None when no export carries such a list.
+    """
+    latest = None
+    for pdf in sorted(Path(exports_dir).glob("*.pdf")):
+        content = pdf.read_bytes()
+        links = {link.decode() for link in LINKED_FILE.findall(content)}
+        saved = [datetime.fromisoformat(when.decode()) for when in SAVED_AT.findall(content)]
+        if links and saved and (latest is None or max(saved) > latest[0]):
+            latest = (max(saved), links)
+    return latest[1] if latest else None
+
+
+def write_index(dirs, drawn: dict[str, tuple[list[Path], list[Path]]]) -> Path:
+    """Write results/plots/index.csv from the modules just drawn, each with its PDFs and the data files it read.
+
+    One row per panel, in panel order. The rows of the modules not drawn in
+    this run are kept, and those of a module that no longer exists are
+    dropped. `linked` is yes or no for the full sample, whose panels the
+    Illustrator document links, and empty for any other dataset.
+    """
+    index = Path(dirs.plots) / INDEX_FILE
+    rows = []
+    if index.exists():
+        with index.open(newline="") as f:
+            kept = set(figure_names()) - set(drawn)
+            rows = [row for row in csv.DictReader(f) if Path(row["module"]).stem in kept]
+    for name, (pdfs, files) in drawn.items():
+        reads = "; ".join(sorted({os.path.relpath(file, PROJECT_ROOT) for file in files}))
+        for pdf in pdfs:
+            rows.append({"panel": Path(pdf).relative_to(dirs.plots).as_posix(), "module": f"report/figures/{name}.py", "reads": reads})
+    linked = linked_panels() if dirs.name == DEFAULT_DATASET else None
+    for row in rows:
+        row["linked"] = "" if linked is None else "yes" if row["panel"] in linked else "no"
+    rows.sort(key=lambda row: row["panel"])
+    with index.open("w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=INDEX_COLUMNS, extrasaction="ignore", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    return index

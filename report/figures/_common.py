@@ -168,19 +168,31 @@ def in_conditions(df: pd.DataFrame, conditions=CONDITION_ORDER) -> pd.DataFrame:
     return df[df["condition"].isin(conditions)].copy()
 
 
+# Every data file the readers below have read, in order. The runner looks at
+# what a module added while it ran, so that results/plots/index.csv names the
+# files each panel is drawn from; every figure reads its data through these.
+FILES_READ: list[Path] = []
+
+
+def _noted(path: Path) -> Path:
+    FILES_READ.append(path)
+    return path
+
+
 def read_table(dirs, name: str) -> pd.DataFrame:
-    return pd.read_csv(dirs.tables / name, low_memory=False)
+    return pd.read_csv(_noted(dirs.tables / name), low_memory=False)
 
 
 def read_measure(dirs, name: str) -> pd.DataFrame:
-    return pd.read_csv(dirs.measures / name)
+    return pd.read_csv(_noted(dirs.measures / name))
 
 
 def read_model_input(dirs, name: str) -> pd.DataFrame:
-    return pd.read_csv(dirs.model_inputs / name)
+    return pd.read_csv(_noted(dirs.model_inputs / name))
 
 
 def estimates(dirs, name: str) -> pd.DataFrame:
+    _noted(dirs.estimates / f"{name}.csv")
     return read_estimates(dirs.estimates, name)
 
 
@@ -210,7 +222,7 @@ def utterance_embeddings(dirs) -> tuple[pd.DataFrame, np.ndarray]:
     The measures step wrote embeddings.npy from this table, so the two agree
     row for row; a table rebuilt since would not, and is refused."""
     u = read_table(dirs, utterances_file(dirs.tables))
-    e = np.load(dirs.measures / "embeddings.npy").astype(float)
+    e = np.load(_noted(dirs.measures / "embeddings.npy")).astype(float)
     if len(e) != len(u):
         raise ValueError(f"{len(e)} embeddings for {len(u)} utterances: rebuild the measures")
     for col in ("phaseNum", "gameBlock", "block", "blockNum", "trialNum"):
