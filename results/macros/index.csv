@@ -1,0 +1,675 @@
+macro,value,file,computed_by,estimates,row
+checksNGamesPooled,90,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=length
+checksNUtterances,"9{,}502",checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=length
+checksNListenerTrials,"18{,}388",checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=accuracy
+checksLengthEst,-0.201,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=length
+checksLengthSE,0.013,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=length
+checksLengthStat,-15.09,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=length
+checksLengthP,< .001,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=length
+checksLengthDf,20.0,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=length
+checksLengthLo,-0.229,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=length
+checksLengthHi,-0.173,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=length
+checksAccuracyEst,0.828,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=accuracy
+checksAccuracySE,0.023,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=accuracy
+checksAccuracyStat,36.23,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=accuracy
+checksAccuracyP,< .001,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=accuracy
+checksAccuracyLo,0.784,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=accuracy
+checksAccuracyHi,0.873,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=accuracy
+checksAdjacentEst,0.057,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=adjacent_similarity
+checksAdjacentSE,0.002,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=adjacent_similarity
+checksAdjacentStat,24.40,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=adjacent_similarity
+checksAdjacentP,< .001,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=adjacent_similarity
+checksAdjacentDf,268.6,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=adjacent_similarity
+checksAdjacentLo,0.052,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=adjacent_similarity
+checksAdjacentHi,0.061,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=adjacent_similarity
+checksAccuracyOR,2.289,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=accuracy
+checksAccuracyORLo,2.189,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=accuracy
+checksAccuracyORHi,2.394,checks.tex,stats/checks/convention_trends.R,checks/convention_trends.csv,analysis=accuracy
+checksNGamesGS,90,checks.tex,stats/checks/phase1_group_specificity.R,checks/phase1_group_specificity.csv,summary over rows
+checksMeanGS,0.393,checks.tex,stats/checks/phase1_group_specificity.R,checks/phase1_group_specificity.csv,summary over rows
+checksMedianGS,0.389,checks.tex,stats/checks/phase1_group_specificity.R,checks/phase1_group_specificity.csv,summary over rows
+checksNGamesPerm,120,checks.tex,stats/checks/phase1_group_specificity.R,checks/phase1_group_specificity.csv,summary over rows
+checksNGamesSigGS,116,checks.tex,stats/checks/phase1_group_specificity.R,checks/phase1_group_specificity.csv,summary over rows
+checksNGamesPermShared,90,checks.tex,stats/checks/phase1_group_specificity.R,checks/phase1_group_specificity.csv,summary over rows
+checksNGamesSigGSShared,89,checks.tex,stats/checks/phase1_group_specificity.R,checks/phase1_group_specificity.csv,summary over rows
+checksNGamesFitGS,120,checks.tex,stats/checks/phase1_group_specificity.R,checks/phase1_group_specificity.csv,summary over rows
+checksNGamesSingularGS,31,checks.tex,stats/checks/phase1_group_specificity.R,checks/phase1_group_specificity.csv,summary over rows
+checksDropoutPlayersStat,2.33,checks.tex,stats/checks/dropout_and_survey.R,checks/dropout_and_survey.csv,analysis=dropout_players
+checksDropoutPlayersDf,3,checks.tex,stats/checks/dropout_and_survey.R,checks/dropout_and_survey.csv,analysis=dropout_players
+checksDropoutPlayersP,.506,checks.tex,stats/checks/dropout_and_survey.R,checks/dropout_and_survey.csv,analysis=dropout_players
+checksDropoutGamesP,.621,checks.tex,stats/checks/dropout_and_survey.R,checks/dropout_and_survey.csv,analysis=dropout_games
+checksSurveyIdentificationStat,4.92,checks.tex,stats/checks/dropout_and_survey.R,checks/dropout_and_survey.csv,analysis=survey_identification
+checksSurveyIdentificationDf,3,checks.tex,stats/checks/dropout_and_survey.R,checks/dropout_and_survey.csv,analysis=survey_identification
+checksSurveyIdentificationP,.177,checks.tex,stats/checks/dropout_and_survey.R,checks/dropout_and_survey.csv,analysis=survey_identification
+checksSurveyClosenessStat,2.66,checks.tex,stats/checks/dropout_and_survey.R,checks/dropout_and_survey.csv,analysis=survey_closeness
+checksSurveyClosenessDf,3,checks.tex,stats/checks/dropout_and_survey.R,checks/dropout_and_survey.csv,analysis=survey_closeness
+checksSurveyClosenessP,.446,checks.tex,stats/checks/dropout_and_survey.R,checks/dropout_and_survey.csv,analysis=survey_closeness
+checksSurveyGroupLanguageStat,8.26,checks.tex,stats/checks/dropout_and_survey.R,checks/dropout_and_survey.csv,analysis=survey_group_language
+checksSurveyGroupLanguageDf,3,checks.tex,stats/checks/dropout_and_survey.R,checks/dropout_and_survey.csv,analysis=survey_group_language
+checksSurveyGroupLanguageP,.041,checks.tex,stats/checks/dropout_and_survey.R,checks/dropout_and_survey.csv,analysis=survey_group_language
+exploratoryLengthN,"24{,}035",exploratory.tex,report/descriptives.py: endpoint_macros(),,
+exploratoryLengthFirstBlock,1,exploratory.tex,report/descriptives.py: endpoint_macros(),,
+exploratoryLengthLastBlock,12,exploratory.tex,report/descriptives.py: endpoint_macros(),,
+exploratoryLengthFirst,12.63,exploratory.tex,report/descriptives.py: endpoint_macros(),,
+exploratoryLengthLast,4.23,exploratory.tex,report/descriptives.py: endpoint_macros(),,
+exploratoryAccuracyN,"45{,}972",exploratory.tex,report/descriptives.py: endpoint_macros(),,
+exploratoryAccuracyFirstBlock,1,exploratory.tex,report/descriptives.py: endpoint_macros(),,
+exploratoryAccuracyLastBlock,12,exploratory.tex,report/descriptives.py: endpoint_macros(),,
+exploratoryAccuracyFirst,0.467,exploratory.tex,report/descriptives.py: endpoint_macros(),,
+exploratoryAccuracyLast,0.912,exploratory.tex,report/descriptives.py: endpoint_macros(),,
+exploratorySimAdjacentN,"21{,}886",exploratory.tex,report/descriptives.py: endpoint_macros(),,
+exploratorySimAdjacentFirstBlock,2,exploratory.tex,report/descriptives.py: endpoint_macros(),,
+exploratorySimAdjacentLastBlock,12,exploratory.tex,report/descriptives.py: endpoint_macros(),,
+exploratorySimAdjacentFirst,0.534,exploratory.tex,report/descriptives.py: endpoint_macros(),,
+exploratorySimAdjacentLast,0.742,exploratory.tex,report/descriptives.py: endpoint_macros(),,
+exploratoryPhaseOneGsReferSeparatedN,30,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseOneGsReferSeparatedMean,0.378,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseOneGsReferSeparatedSD,0.111,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseOneGsReferMixedN,30,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseOneGsReferMixedMean,0.411,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseOneGsReferMixedSD,0.105,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseOneGsSocialMixedN,30,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseOneGsSocialMixedMean,0.388,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseOneGsSocialMixedSD,0.100,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseOneGsSocialFirstN,30,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseOneGsSocialFirstMean,0.368,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseOneGsSocialFirstSD,0.072,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseOneWordsReferSeparated,6.67,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseOneWordsReferMixed,6.02,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseOneWordsSocialMixed,6.48,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseOneWordsSocialFirst,6.66,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseTwoWordsReferSeparated,2.48,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseTwoWordsReferMixed,4.85,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseTwoWordsSocialMixed,5.04,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseTwoWordsSocialFirst,5.37,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseTwoGsReferSeparatedN,28,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseTwoGsReferSeparatedMean,0.555,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseTwoGsReferSeparatedSD,0.073,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryGsChangeReferSeparatedN,28,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryGsChangeReferSeparatedMean,0.172,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryGsChangeReferSeparatedLo,0.139,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryGsChangeReferSeparatedHi,0.206,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryGsRatioReferSeparated,1.45,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseTwoGsReferMixedN,28,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseTwoGsReferMixedMean,0.212,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseTwoGsReferMixedSD,0.077,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryGsChangeReferMixedN,28,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryGsChangeReferMixedMean,-0.209,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryGsChangeReferMixedLo,-0.247,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryGsChangeReferMixedHi,-0.172,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryGsRatioReferMixed,0.50,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseTwoGsSocialMixedN,30,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseTwoGsSocialMixedMean,0.343,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseTwoGsSocialMixedSD,0.088,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryGsChangeSocialMixedN,30,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryGsChangeSocialMixedMean,-0.045,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryGsChangeSocialMixedLo,-0.070,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryGsChangeSocialMixedHi,-0.022,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryGsRatioSocialMixed,0.88,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseTwoGsSocialFirstN,29,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseTwoGsSocialFirstMean,0.320,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryPhaseTwoGsSocialFirstSD,0.106,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryGsChangeSocialFirstN,29,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryGsChangeSocialFirstMean,-0.049,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryGsChangeSocialFirstLo,-0.073,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryGsChangeSocialFirstHi,-0.027,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryGsRatioSocialFirst,0.87,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupReferMixed,0.943,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupReferMixedLo,0.927,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupReferMixedHi,0.956,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupReferMixedListeners,234,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupReferMixed,0.766,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupReferMixedLo,0.740,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupReferMixedHi,0.794,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupReferMixedListeners,234,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupSocialMixed,0.920,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupSocialMixedLo,0.900,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupSocialMixedHi,0.938,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupSocialMixedListeners,239,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupSocialMixed,0.676,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupSocialMixedLo,0.641,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupSocialMixedHi,0.714,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupSocialMixedListeners,239,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupSocialFirst,0.925,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupSocialFirstLo,0.903,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupSocialFirstHi,0.944,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupSocialFirstListeners,232,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupSocialFirst,0.662,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupSocialFirstLo,0.623,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupSocialFirstHi,0.703,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupSocialFirstListeners,232,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupFirstBlockReferMixed,0.915,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupFirstBlockReferMixedLo,0.894,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupFirstBlockReferMixedHi,0.937,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupFirstBlockReferMixed,0.588,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupFirstBlockReferMixedLo,0.546,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupFirstBlockReferMixedHi,0.633,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupLastBlockReferMixed,0.963,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupLastBlockReferMixedLo,0.945,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupLastBlockReferMixedHi,0.979,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupLastBlockReferMixed,0.864,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupLastBlockReferMixedLo,0.831,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupLastBlockReferMixedHi,0.899,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupFirstBlockSocialMixed,0.864,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupFirstBlockSocialMixedLo,0.820,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupFirstBlockSocialMixedHi,0.905,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupFirstBlockSocialMixed,0.566,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupFirstBlockSocialMixedLo,0.517,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupFirstBlockSocialMixedHi,0.615,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupLastBlockSocialMixed,0.965,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupLastBlockSocialMixedLo,0.949,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupLastBlockSocialMixedHi,0.979,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupLastBlockSocialMixed,0.800,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupLastBlockSocialMixedLo,0.761,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupLastBlockSocialMixedHi,0.838,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupFirstBlockSocialFirst,0.898,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupFirstBlockSocialFirstLo,0.866,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupFirstBlockSocialFirstHi,0.927,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupFirstBlockSocialFirst,0.521,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupFirstBlockSocialFirstLo,0.457,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupFirstBlockSocialFirstHi,0.581,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupLastBlockSocialFirst,0.948,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupLastBlockSocialFirstLo,0.927,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccInGroupLastBlockSocialFirstHi,0.968,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupLastBlockSocialFirst,0.789,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupLastBlockSocialFirstLo,0.741,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryAccOutGroupLastBlockSocialFirstHi,0.835,exploratory.tex,report/descriptives.py: exploratory_macros(),,
+exploratoryGsMeasuresR,0.91,exploratory.tex,report/descriptives.py: specificity_measure_agreement(),,
+exploratoryGsMeasuresN,235,exploratory.tex,report/descriptives.py: specificity_measure_agreement(),,
+exploratoryDriftMean,0.728,exploratory.tex,report/descriptives.py: semantic_drift_macros(),,
+exploratoryDriftLo,0.704,exploratory.tex,report/descriptives.py: semantic_drift_macros(),,
+exploratoryDriftHi,0.753,exploratory.tex,report/descriptives.py: semantic_drift_macros(),,
+exploratoryDriftGames,29,exploratory.tex,report/descriptives.py: semantic_drift_macros(),,
+overviewNNoDescriptionReferSeparated,103,overview.tex,report/descriptives.py: overview_macros(),,
+overviewPropNoDescriptionReferSeparated,0.017,overview.tex,report/descriptives.py: overview_macros(),,
+overviewNNoDescriptionReferMixed,60,overview.tex,report/descriptives.py: overview_macros(),,
+overviewPropNoDescriptionReferMixed,0.010,overview.tex,report/descriptives.py: overview_macros(),,
+overviewNNoDescriptionSocialMixed,92,overview.tex,report/descriptives.py: overview_macros(),,
+overviewPropNoDescriptionSocialMixed,0.015,overview.tex,report/descriptives.py: overview_macros(),,
+overviewNNoDescriptionSocialFirst,95,overview.tex,report/descriptives.py: overview_macros(),,
+overviewPropNoDescriptionSocialFirst,0.016,overview.tex,report/descriptives.py: overview_macros(),,
+overviewNGamesReferSeparated,30,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNGamesRanToCompletionReferSeparated,28,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNGamesCompleteReferSeparated,13,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNGamesThreeGroupsReferSeparated,21,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNPlayersReferSeparated,270,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNRemovedReferSeparated,48,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNRemovedNoFaultReferSeparated,8,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNGroupsLostReferSeparated,13,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNExcludedParticipantsReferSeparated,1,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNGamesReferMixed,30,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNGamesRanToCompletionReferMixed,28,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNGamesCompleteReferMixed,17,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNGamesThreeGroupsReferMixed,24,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNPlayersReferMixed,270,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNRemovedReferMixed,37,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNRemovedNoFaultReferMixed,6,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNGroupsLostReferMixed,10,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNExcludedParticipantsReferMixed,0,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNGamesSocialMixed,30,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNGamesRanToCompletionSocialMixed,30,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNGamesCompleteSocialMixed,18,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNGamesThreeGroupsSocialMixed,20,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNPlayersSocialMixed,270,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNRemovedSocialMixed,37,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNRemovedNoFaultSocialMixed,2,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNGroupsLostSocialMixed,10,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNExcludedParticipantsSocialMixed,0,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNGamesSocialFirst,30,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNGamesRanToCompletionSocialFirst,29,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNGamesCompleteSocialFirst,15,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNGamesThreeGroupsSocialFirst,23,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNPlayersSocialFirst,270,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNRemovedSocialFirst,41,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNRemovedNoFaultSocialFirst,4,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNGroupsLostSocialFirst,9,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewNExcludedParticipantsSocialFirst,1,overview.tex,report/descriptives.py: condition_count_macros(),,
+overviewRefPhaseOneReferSeparatedOpportunities,"6{,}028",overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneReferSeparatedScored,"5{,}983",overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneReferSeparatedOnTimeRate,0.954,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneReferSeparatedAccuracy,0.742,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneReferSeparatedAccuracyOnTime,0.778,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneReferSeparatedLate,45,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneReferSeparatedLateRate,0.008,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneReferMixedOpportunities,"6{,}212",overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneReferMixedScored,"6{,}212",overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneReferMixedOnTimeRate,0.958,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneReferMixedAccuracy,0.753,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneReferMixedAccuracyOnTime,0.786,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneReferMixedLate,23,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneReferMixedLateRate,0.004,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneSocialMixedOpportunities,"6{,}193",overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneSocialMixedScored,"6{,}193",overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneSocialMixedOnTimeRate,0.957,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneSocialMixedAccuracy,0.747,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneSocialMixedAccuracyOnTime,0.780,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneSocialMixedLate,36,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneSocialMixedLateRate,0.006,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneSocialFirstOpportunities,"5{,}950",overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneSocialFirstScored,"5{,}905",overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneSocialFirstOnTimeRate,0.954,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneSocialFirstAccuracy,0.757,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneSocialFirstAccuracyOnTime,0.794,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneSocialFirstLate,24,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseOneSocialFirstLateRate,0.004,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoReferSeparatedOpportunities,"5{,}313",overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoReferSeparatedScored,"5{,}313",overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoReferSeparatedOnTimeRate,0.989,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoReferSeparatedAccuracy,0.973,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoReferSeparatedAccuracyOnTime,0.984,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoReferSeparatedLate,7,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoReferSeparatedLateRate,0.001,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoReferMixedOpportunities,"5{,}481",overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoReferMixedScored,"5{,}481",overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoReferMixedOnTimeRate,0.975,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoReferMixedAccuracy,0.859,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoReferMixedAccuracyOnTime,0.880,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoReferMixedLate,31,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoReferMixedLateRate,0.006,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoSocialMixedOpportunities,"5{,}534",overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoSocialMixedScored,"5{,}534",overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoSocialMixedOnTimeRate,0.957,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoSocialMixedAccuracy,0.807,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoSocialMixedAccuracyOnTime,0.843,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoSocialMixedLate,15,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoSocialMixedLateRate,0.003,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoSocialFirstOpportunities,"5{,}351",overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoSocialFirstScored,"5{,}351",overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoSocialFirstOnTimeRate,0.962,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoSocialFirstAccuracy,0.802,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoSocialFirstAccuracyOnTime,0.833,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoSocialFirstLate,12,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewRefPhaseTwoSocialFirstLateRate,0.002,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewSocialPhaseTwoSocialMixedOpportunities,"5{,}534",overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewSocialPhaseTwoSocialMixedScored,"5{,}534",overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewSocialPhaseTwoSocialMixedOnTimeRate,0.925,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewSocialPhaseTwoSocialMixedAccuracy,0.796,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewSocialPhaseTwoSocialMixedAccuracyOnTime,0.861,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewSocialPhaseTwoSocialMixedLate,35,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewSocialPhaseTwoSocialMixedLateRate,0.006,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewSocialPhaseTwoSocialFirstOpportunities,"5{,}351",overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewSocialPhaseTwoSocialFirstScored,"5{,}351",overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewSocialPhaseTwoSocialFirstOnTimeRate,0.939,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewSocialPhaseTwoSocialFirstAccuracy,0.823,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewSocialPhaseTwoSocialFirstAccuracyOnTime,0.876,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewSocialPhaseTwoSocialFirstLate,34,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewSocialPhaseTwoSocialFirstLateRate,0.006,overview.tex,report/descriptives.py: response_opportunity_macros(),,
+overviewNSpeakerMessages,"30{,}161",overview.tex,report/descriptives.py: classifier_macros(),,
+overviewNNonReferentialMessages,338,overview.tex,report/descriptives.py: classifier_macros(),,
+overviewPctNonReferentialMessages,1.1,overview.tex,report/descriptives.py: classifier_macros(),,
+overviewNLengthFlagged,7,overview.tex,report/descriptives.py: overview_macros(),,
+overviewNExcludedParticipants,2,overview.tex,report/descriptives.py: overview_macros(),,
+overviewNExcludedTrialRows,120,overview.tex,report/descriptives.py: overview_macros(),,
+overviewNTechnicalExclusions,0,overview.tex,report/descriptives.py: overview_macros(),,
+overviewPropNoDescription,0.014,overview.tex,report/descriptives.py: overview_macros(),,
+overviewNGames,120,overview.tex,report/descriptives.py: overview_macros(),,
+overviewNPlayers,1080,overview.tex,report/descriptives.py: overview_macros(),,
+overviewNTrials,"71{,}039",overview.tex,report/descriptives.py: overview_macros(),,
+overviewNMessages,"32{,}255",overview.tex,report/descriptives.py: overview_macros(),,
+overviewNSpeakerUtts,"24{,}035",overview.tex,report/descriptives.py: overview_macros(),,
+overviewNMessageWords,"172{,}297",overview.tex,report/descriptives.py: overview_macros(),,
+overviewNSpeakerUttWords,"164{,}415",overview.tex,report/descriptives.py: overview_macros(),,
+overviewNRemoved,163,overview.tex,report/descriptives.py: overview_macros(),,
+overviewNRemovedNoFault,20,overview.tex,report/descriptives.py: overview_macros(),,
+overviewNGroupsLost,42,overview.tex,report/descriptives.py: overview_macros(),,
+overviewNGamesComplete,63,overview.tex,report/descriptives.py: overview_macros(),,
+overviewNGamesThreeGroups,88,overview.tex,report/descriptives.py: overview_macros(),,
+overviewNGamesRanToCompletion,115,overview.tex,report/descriptives.py: overview_macros(),,
+overviewNDropouts,444,overview.tex,report/descriptives.py: overview_macros(),,
+overviewNGamesExcluded,2,overview.tex,report/descriptives.py: overview_macros(),,
+overviewMinutesN,"1{,}080",overview.tex,report/descriptives.py: session_minutes_macros(),,
+overviewMinutesMedian,48,overview.tex,report/descriptives.py: session_minutes_macros(),,
+overviewMinutesLowerDecile,34,overview.tex,report/descriptives.py: session_minutes_macros(),,
+overviewMinutesUpperDecile,62,overview.tex,report/descriptives.py: session_minutes_macros(),,
+overviewReshuffleNTrials,"3{,}132",overview.tex,report/descriptives.py: reshuffle_macros(),,
+overviewReshuffleNGroups,"8{,}689",overview.tex,report/descriptives.py: reshuffle_macros(),,
+overviewReshuffleNTrios,"7{,}779",overview.tex,report/descriptives.py: reshuffle_macros(),,
+overviewReshuffleNTriosOk,"7{,}779",overview.tex,report/descriptives.py: reshuffle_macros(),,
+overviewReshuffleNPairs,910,overview.tex,report/descriptives.py: reshuffle_macros(),,
+overviewNQuizFailed,59,overview.tex,report/descriptives.py: overview_macros(),,
+overviewNNoOpportunity,592,overview.tex,report/descriptives.py: overview_macros(),,
+primaryNGamesBothEndpoints,115,primary.tex,stats/primary/group_specificity.R,primary/group_specificity.csv,summary over rows
+primaryNGamesPhaseOneEndpoint,120,primary.tex,stats/primary/group_specificity.R,primary/group_specificity.csv,summary over rows
+primaryNGameWindows,240,primary.tex,stats/primary/group_specificity.R,primary/group_specificity.csv,summary over rows
+primaryNGamesHOneTwo,86,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHOneEst,0.358,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHOneLo,0.322,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHOneHi,0.395,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHOneP,< .001,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHTwoEst,0.144,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHTwoLo,0.109,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHTwoHi,0.180,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHTwoP,< .001,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHOneStat,19.63,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHOneDf,82,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHTwoStat,8.06,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHTwoDf,82,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHOneCohenD,4.56,primary.tex,stats/primary/h1_h2.R,primary/h1_h2_effect_sizes.csv,contrast=refer_separated - refer_mixed
+primaryHOneCohenDLo,3.55,primary.tex,stats/primary/h1_h2.R,primary/h1_h2_effect_sizes.csv,contrast=refer_separated - refer_mixed
+primaryHOneCohenDHi,5.56,primary.tex,stats/primary/h1_h2.R,primary/h1_h2_effect_sizes.csv,contrast=refer_separated - refer_mixed
+primaryHTwoCohenD,1.58,primary.tex,stats/primary/h1_h2.R,primary/h1_h2_effect_sizes.csv,contrast=social_mixed - refer_mixed
+primaryHTwoCohenDLo,0.98,primary.tex,stats/primary/h1_h2.R,primary/h1_h2_effect_sizes.csv,contrast=social_mixed - refer_mixed
+primaryHTwoCohenDHi,2.16,primary.tex,stats/primary/h1_h2.R,primary/h1_h2_effect_sizes.csv,contrast=social_mixed - refer_mixed
+primaryHOneWlsEst,0.360,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2_wls, term=H1_sep_vs_mixed"
+primaryHOneWlsLo,0.325,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2_wls, term=H1_sep_vs_mixed"
+primaryHOneWlsHi,0.395,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2_wls, term=H1_sep_vs_mixed"
+primaryHOneWlsP,< .001,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2_wls, term=H1_sep_vs_mixed"
+primaryHTwoWlsEst,0.148,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2_wls, term=H2_social_vs_mixed"
+primaryHTwoWlsLo,0.113,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2_wls, term=H2_social_vs_mixed"
+primaryHTwoWlsHi,0.183,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2_wls, term=H2_social_vs_mixed"
+primaryHTwoWlsP,< .001,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2_wls, term=H2_social_vs_mixed"
+primaryNGamesHThreeA,60,primary.tex,stats/primary/h3a.R,primary/h3a.csv,analysis=h3a
+primaryHThreeAEst,-0.020,primary.tex,stats/primary/h3a.R,primary/h3a.csv,analysis=h3a
+primaryHThreeALo,-0.065,primary.tex,stats/primary/h3a.R,primary/h3a.csv,analysis=h3a
+primaryHThreeAHi,0.025,primary.tex,stats/primary/h3a.R,primary/h3a.csv,analysis=h3a
+primaryHThreeAP,.375,primary.tex,stats/primary/h3a.R,primary/h3a.csv,analysis=h3a
+primaryHThreeAStat,-0.89,primary.tex,stats/primary/h3a.R,primary/h3a.csv,analysis=h3a
+primaryHThreeADf,58,primary.tex,stats/primary/h3a.R,primary/h3a.csv,analysis=h3a
+primaryHThreeACohenD,-0.23,primary.tex,stats/primary/h3a.R,primary/h3a_effect_sizes.csv,contrast=social_first - social_mixed
+primaryHThreeACohenDLo,-0.74,primary.tex,stats/primary/h3a.R,primary/h3a_effect_sizes.csv,contrast=social_first - social_mixed
+primaryHThreeACohenDHi,0.28,primary.tex,stats/primary/h3a.R,primary/h3a_effect_sizes.csv,contrast=social_first - social_mixed
+primaryHThreeABF,0.36,primary.tex,stats/primary/bayes_factors.R,primary/bayes_factors.csv,hypothesis=H3a
+primaryHThreeAWlsEst,-0.035,primary.tex,stats/primary/h3a.R,primary/h3a.csv,analysis=h3a_wls
+primaryHThreeAWlsLo,-0.080,primary.tex,stats/primary/h3a.R,primary/h3a.csv,analysis=h3a_wls
+primaryHThreeAWlsHi,0.010,primary.tex,stats/primary/h3a.R,primary/h3a.csv,analysis=h3a_wls
+primaryHThreeAWlsP,.122,primary.tex,stats/primary/h3a.R,primary/h3a.csv,analysis=h3a_wls
+primaryHThreeBEst,0.006,primary.tex,stats/primary/h3b.R,primary/h3b.csv,"analysis=h3b_rate, measure=sbert"
+primaryHThreeBLo,-0.005,primary.tex,stats/primary/h3b.R,primary/h3b.csv,"analysis=h3b_rate, measure=sbert"
+primaryHThreeBHi,0.017,primary.tex,stats/primary/h3b.R,primary/h3b.csv,"analysis=h3b_rate, measure=sbert"
+primaryHThreeBP,.304,primary.tex,stats/primary/h3b.R,primary/h3b.csv,"analysis=h3b_rate, measure=sbert"
+primaryHThreeBStat,1.03,primary.tex,stats/primary/h3b.R,primary/h3b.csv,"analysis=h3b_rate, measure=sbert"
+primaryHThreeBDf,174.1,primary.tex,stats/primary/h3b.R,primary/h3b.csv,"analysis=h3b_rate, measure=sbert"
+primaryHThreeBBlockThreeEst,0.007,primary.tex,stats/primary/h3b.R,primary/h3b.csv,"analysis=h3b_block3, measure=sbert"
+primaryHThreeBBlockThreeLo,-0.024,primary.tex,stats/primary/h3b.R,primary/h3b.csv,"analysis=h3b_block3, measure=sbert"
+primaryHThreeBBlockThreeHi,0.037,primary.tex,stats/primary/h3b.R,primary/h3b.csv,"analysis=h3b_block3, measure=sbert"
+primaryHThreeBBlockThreeP,.670,primary.tex,stats/primary/h3b.R,primary/h3b.csv,"analysis=h3b_block3, measure=sbert"
+primaryHThreeBBlockThreeStat,0.43,primary.tex,stats/primary/h3b.R,primary/h3b.csv,"analysis=h3b_block3, measure=sbert"
+primaryHThreeBBlockThreeDf,174.6,primary.tex,stats/primary/h3b.R,primary/h3b.csv,"analysis=h3b_block3, measure=sbert"
+primaryHThreeCConcreteEst,0.100,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_concreteness
+primaryHThreeCConcreteSE,0.072,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_concreteness
+primaryHThreeCConcreteStat,1.38,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_concreteness
+primaryHThreeCConcreteP,.168,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_concreteness
+primaryHThreeCConcreteLo,-0.042,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_concreteness
+primaryHThreeCConcreteHi,0.242,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_concreteness
+primaryHThreeCConcreteOR,1.105,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_concreteness
+primaryHThreeCConcreteORLo,0.959,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_concreteness
+primaryHThreeCConcreteORHi,1.274,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_concreteness
+primaryHThreeCUniqueEst,-0.079,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_uniqueness
+primaryHThreeCUniqueSE,0.126,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_uniqueness
+primaryHThreeCUniqueStat,-0.63,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_uniqueness
+primaryHThreeCUniqueP,.531,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_uniqueness
+primaryHThreeCUniqueLo,-0.327,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_uniqueness
+primaryHThreeCUniqueHi,0.168,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_uniqueness
+primaryHThreeCUniqueOR,0.924,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_uniqueness
+primaryHThreeCUniqueORLo,0.721,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_uniqueness
+primaryHThreeCUniqueORHi,1.183,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_uniqueness
+primaryHThreeCFreqEst,0.057,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_word_frequency
+primaryHThreeCFreqSE,0.042,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_word_frequency
+primaryHThreeCFreqStat,1.36,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_word_frequency
+primaryHThreeCFreqP,.180,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_word_frequency
+primaryHThreeCFreqDf,57.0,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_word_frequency
+primaryHThreeCFreqLo,-0.027,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_word_frequency
+primaryHThreeCFreqHi,0.141,primary.tex,stats/primary/h3c.R,primary/h3c.csv,analysis=h3c_word_frequency
+primaryHFourAEst,1.222,primary.tex,stats/primary/h4.R,primary/h4.csv,analysis=h4a
+primaryHFourALo,0.964,primary.tex,stats/primary/h4.R,primary/h4.csv,analysis=h4a
+primaryHFourAHi,1.547,primary.tex,stats/primary/h4.R,primary/h4.csv,analysis=h4a
+primaryHFourAP,.097,primary.tex,stats/primary/h4.R,primary/h4.csv,analysis=h4a
+primaryHFourAStat,1.66,primary.tex,stats/primary/h4.R,primary/h4.csv,analysis=h4a
+primaryHFourABF,0.28,primary.tex,stats/primary/bayes_factors.R,primary/bayes_factors.csv,hypothesis=H4a
+primaryHFourBEst,1.072,primary.tex,stats/primary/h4.R,primary/h4.csv,analysis=h4b
+primaryHFourBLo,0.862,primary.tex,stats/primary/h4.R,primary/h4.csv,analysis=h4b
+primaryHFourBHi,1.332,primary.tex,stats/primary/h4.R,primary/h4.csv,analysis=h4b
+primaryHFourBP,.534,primary.tex,stats/primary/h4.R,primary/h4.csv,analysis=h4b
+primaryHFourBStat,0.62,primary.tex,stats/primary/h4.R,primary/h4.csv,analysis=h4b
+primaryHFourBBF,0.084,primary.tex,stats/primary/bayes_factors.R,primary/bayes_factors.csv,hypothesis=H4b
+primaryNSocialOpportunities,"10{,}885",primary.tex,stats/primary/h4.R,primary/h4_social_components.csv,summary over rows
+primaryNSocialInGroup,"5{,}410",primary.tex,stats/primary/h4.R,primary/h4_social_components.csv,summary over rows
+primaryNSocialOutGroup,"5{,}475",primary.tex,stats/primary/h4.R,primary/h4_social_components.csv,summary over rows
+primarySocialOnTimeRate,0.932,primary.tex,stats/primary/h4.R,primary/h4_social_components.csv,summary over rows
+primarySocialHitRate,0.852,primary.tex,stats/primary/h4.R,primary/h4_social_components.csv,summary over rows
+primarySocialFalseAlarmRate,0.115,primary.tex,stats/primary/h4.R,primary/h4_social_components.csv,summary over rows
+primarySocialHitRateSocialMixed,0.844,primary.tex,stats/primary/h4.R,primary/h4_social_components.csv,condition=social_mixed
+primarySocialFalseAlarmRateSocialMixed,0.123,primary.tex,stats/primary/h4.R,primary/h4_social_components.csv,condition=social_mixed
+primarySocialHitRateSocialFirst,0.860,primary.tex,stats/primary/h4.R,primary/h4_social_components.csv,condition=social_first
+primarySocialFalseAlarmRateSocialFirst,0.108,primary.tex,stats/primary/h4.R,primary/h4_social_components.csv,condition=social_first
+primaryHOneJaccardEst,0.423,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2_jaccard, term=H1_sep_vs_mixed"
+primaryHOneJaccardLo,0.377,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2_jaccard, term=H1_sep_vs_mixed"
+primaryHOneJaccardHi,0.469,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2_jaccard, term=H1_sep_vs_mixed"
+primaryHOneJaccardP,< .001,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2_jaccard, term=H1_sep_vs_mixed"
+primaryHTwoJaccardEst,0.137,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2_jaccard, term=H2_social_vs_mixed"
+primaryHTwoJaccardLo,0.092,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2_jaccard, term=H2_social_vs_mixed"
+primaryHTwoJaccardHi,0.182,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2_jaccard, term=H2_social_vs_mixed"
+primaryHTwoJaccardP,< .001,primary.tex,stats/primary/h1_h2.R,primary/h1_h2.csv,"analysis=h1_h2_jaccard, term=H2_social_vs_mixed"
+primaryHThreeAJaccardEst,-0.003,primary.tex,stats/primary/h3a.R,primary/h3a.csv,analysis=h3a_jaccard
+primaryHThreeAJaccardLo,-0.056,primary.tex,stats/primary/h3a.R,primary/h3a.csv,analysis=h3a_jaccard
+primaryHThreeAJaccardHi,0.049,primary.tex,stats/primary/h3a.R,primary/h3a.csv,analysis=h3a_jaccard
+primaryHThreeAJaccardP,.899,primary.tex,stats/primary/h3a.R,primary/h3a.csv,analysis=h3a_jaccard
+primaryHThreeBJaccardEst,0.008,primary.tex,stats/primary/h3b.R,primary/h3b.csv,"analysis=h3b_rate, measure=jaccard"
+primaryHThreeBJaccardLo,-0.005,primary.tex,stats/primary/h3b.R,primary/h3b.csv,"analysis=h3b_rate, measure=jaccard"
+primaryHThreeBJaccardHi,0.022,primary.tex,stats/primary/h3b.R,primary/h3b.csv,"analysis=h3b_rate, measure=jaccard"
+primaryHThreeBJaccardP,.234,primary.tex,stats/primary/h3b.R,primary/h3b.csv,"analysis=h3b_rate, measure=jaccard"
+primaryHThreeBBlockThreeJaccardEst,0.002,primary.tex,stats/primary/h3b.R,primary/h3b.csv,"analysis=h3b_block3, measure=jaccard"
+primaryHThreeBBlockThreeJaccardLo,-0.023,primary.tex,stats/primary/h3b.R,primary/h3b.csv,"analysis=h3b_block3, measure=jaccard"
+primaryHThreeBBlockThreeJaccardHi,0.027,primary.tex,stats/primary/h3b.R,primary/h3b.csv,"analysis=h3b_block3, measure=jaccard"
+primaryHThreeBBlockThreeJaccardP,.868,primary.tex,stats/primary/h3b.R,primary/h3b.csv,"analysis=h3b_block3, measure=jaccard"
+primaryNGamesComplete,48,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHOneCompleteEst,0.347,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHOneCompleteLo,0.308,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHOneCompleteHi,0.386,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHOneCompleteP,< .001,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHTwoCompleteEst,0.152,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHTwoCompleteLo,0.116,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHTwoCompleteHi,0.188,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHTwoCompleteP,< .001,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHFourACompleteEst,1.245,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h4a"
+primaryHFourACompleteLo,0.960,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h4a"
+primaryHFourACompleteHi,1.615,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h4a"
+primaryHFourACompleteP,.099,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h4a"
+primaryHFourBCompleteEst,0.903,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h4b"
+primaryHFourBCompleteLo,0.675,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h4b"
+primaryHFourBCompleteHi,1.209,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h4b"
+primaryHFourBCompleteP,.494,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h4b"
+primaryNGamesThreeGroups,65,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=three_groups, analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHOneThreeGroupsEst,0.334,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=three_groups, analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHOneThreeGroupsLo,0.299,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=three_groups, analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHOneThreeGroupsHi,0.369,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=three_groups, analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHOneThreeGroupsP,< .001,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=three_groups, analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHTwoThreeGroupsEst,0.143,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=three_groups, analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHTwoThreeGroupsLo,0.108,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=three_groups, analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHTwoThreeGroupsHi,0.179,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=three_groups, analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHTwoThreeGroupsP,< .001,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=three_groups, analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHFourAThreeGroupsEst,1.132,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=three_groups, analysis=h4a"
+primaryHFourAThreeGroupsLo,0.903,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=three_groups, analysis=h4a"
+primaryHFourAThreeGroupsHi,1.419,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=three_groups, analysis=h4a"
+primaryHFourAThreeGroupsP,.282,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=three_groups, analysis=h4a"
+primaryHFourBThreeGroupsEst,0.928,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=three_groups, analysis=h4b"
+primaryHFourBThreeGroupsLo,0.724,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=three_groups, analysis=h4b"
+primaryHFourBThreeGroupsHi,1.190,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=three_groups, analysis=h4b"
+primaryHFourBThreeGroupsP,.557,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=three_groups, analysis=h4b"
+primaryHOneActiveGroupsEst,0.359,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=active_groups, analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHOneActiveGroupsLo,0.324,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=active_groups, analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHOneActiveGroupsHi,0.395,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=active_groups, analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHOneActiveGroupsP,< .001,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=active_groups, analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHTwoActiveGroupsEst,0.149,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=active_groups, analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHTwoActiveGroupsLo,0.113,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=active_groups, analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHTwoActiveGroupsHi,0.184,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=active_groups, analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHTwoActiveGroupsP,< .001,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=active_groups, analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHFourAActiveGroupsEst,1.187,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=active_groups, analysis=h4a"
+primaryHFourAActiveGroupsLo,0.941,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=active_groups, analysis=h4a"
+primaryHFourAActiveGroupsHi,1.498,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=active_groups, analysis=h4a"
+primaryHFourAActiveGroupsP,.147,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=active_groups, analysis=h4a"
+primaryHFourBActiveGroupsEst,1.079,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=active_groups, analysis=h4b"
+primaryHFourBActiveGroupsLo,0.867,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=active_groups, analysis=h4b"
+primaryHFourBActiveGroupsHi,1.343,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=active_groups, analysis=h4b"
+primaryHFourBActiveGroupsP,.497,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=active_groups, analysis=h4b"
+primaryHOneTangramSetEst,0.357,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=tangram_set, analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHOneTangramSetLo,0.321,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=tangram_set, analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHOneTangramSetHi,0.394,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=tangram_set, analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHOneTangramSetP,< .001,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=tangram_set, analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHTwoTangramSetEst,0.144,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=tangram_set, analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHTwoTangramSetLo,0.109,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=tangram_set, analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHTwoTangramSetHi,0.180,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=tangram_set, analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHTwoTangramSetP,< .001,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=tangram_set, analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHFourATangramSetEst,1.222,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=tangram_set, analysis=h4a"
+primaryHFourATangramSetLo,0.966,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=tangram_set, analysis=h4a"
+primaryHFourATangramSetHi,1.548,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=tangram_set, analysis=h4a"
+primaryHFourATangramSetP,.095,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=tangram_set, analysis=h4a"
+primaryHFourBTangramSetEst,1.072,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=tangram_set, analysis=h4b"
+primaryHFourBTangramSetLo,0.863,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=tangram_set, analysis=h4b"
+primaryHFourBTangramSetHi,1.332,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=tangram_set, analysis=h4b"
+primaryHFourBTangramSetP,.531,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=tangram_set, analysis=h4b"
+primaryHOneLengthAdjustedEst,0.344,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=length_adjusted, analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHOneLengthAdjustedLo,0.307,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=length_adjusted, analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHOneLengthAdjustedHi,0.382,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=length_adjusted, analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHOneLengthAdjustedP,< .001,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=length_adjusted, analysis=h1_h2, term=H1_sep_vs_mixed"
+primaryHTwoLengthAdjustedEst,0.149,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=length_adjusted, analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHTwoLengthAdjustedLo,0.112,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=length_adjusted, analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHTwoLengthAdjustedHi,0.186,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=length_adjusted, analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHTwoLengthAdjustedP,< .001,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=length_adjusted, analysis=h1_h2, term=H2_social_vs_mixed"
+primaryHFourALateDroppedEst,1.230,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=late_arrivals, analysis=h4a"
+primaryHFourALateDroppedLo,0.971,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=late_arrivals, analysis=h4a"
+primaryHFourALateDroppedHi,1.559,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=late_arrivals, analysis=h4a"
+primaryHFourALateDroppedP,.086,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=late_arrivals, analysis=h4a"
+primaryHFourBLateDroppedEst,1.071,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=late_arrivals, analysis=h4b"
+primaryHFourBLateDroppedLo,0.861,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=late_arrivals, analysis=h4b"
+primaryHFourBLateDroppedHi,1.332,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=late_arrivals, analysis=h4b"
+primaryHFourBLateDroppedP,.537,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=late_arrivals, analysis=h4b"
+primaryNGamesSocialComplete,33,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3a"
+primaryHThreeACompleteEst,-0.052,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3a"
+primaryHThreeACompleteLo,-0.103,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3a"
+primaryHThreeACompleteHi,-0.000,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3a"
+primaryHThreeACompleteP,.049,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3a"
+primaryHThreeBCompleteEst,0.001,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3b_rate"
+primaryHThreeBCompleteLo,-0.014,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3b_rate"
+primaryHThreeBCompleteHi,0.016,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3b_rate"
+primaryHThreeBCompleteP,.897,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3b_rate"
+primaryHThreeBBlockThreeCompleteEst,0.002,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3b_block3"
+primaryHThreeBBlockThreeCompleteLo,-0.038,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3b_block3"
+primaryHThreeBBlockThreeCompleteHi,0.042,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3b_block3"
+primaryHThreeBBlockThreeCompleteP,.920,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3b_block3"
+primaryHThreeCConcreteCompleteEst,0.096,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3c_concreteness"
+primaryHThreeCConcreteCompleteLo,-0.086,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3c_concreteness"
+primaryHThreeCConcreteCompleteHi,0.279,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3c_concreteness"
+primaryHThreeCConcreteCompleteP,.299,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3c_concreteness"
+primaryHThreeCUniqueCompleteEst,-0.070,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3c_uniqueness"
+primaryHThreeCUniqueCompleteLo,-0.437,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3c_uniqueness"
+primaryHThreeCUniqueCompleteHi,0.298,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3c_uniqueness"
+primaryHThreeCUniqueCompleteP,.710,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3c_uniqueness"
+primaryHThreeCFreqCompleteEst,0.058,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3c_word_frequency"
+primaryHThreeCFreqCompleteLo,-0.058,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3c_word_frequency"
+primaryHThreeCFreqCompleteHi,0.174,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3c_word_frequency"
+primaryHThreeCFreqCompleteP,.316,primary.tex,stats/primary/robustness.R,primary/robustness.csv,"restriction=complete_games, analysis=h3c_word_frequency"
+primaryNGameWindowsSingular,83,primary.tex,stats/primary/group_specificity.R,primary/group_specificity.csv,summary over rows
+secondarySemanticSepVsMixedEst,0.007,secondary.tex,stats/secondary/semantic_change.R,secondary/semantic_change.csv,term=sep_gt_mixed
+secondarySemanticSepVsMixedLo,-0.020,secondary.tex,stats/secondary/semantic_change.R,secondary/semantic_change.csv,term=sep_gt_mixed
+secondarySemanticSepVsMixedHi,0.035,secondary.tex,stats/secondary/semantic_change.R,secondary/semantic_change.csv,term=sep_gt_mixed
+secondarySemanticSepVsMixedP,.591,secondary.tex,stats/secondary/semantic_change.R,secondary/semantic_change.csv,term=sep_gt_mixed
+secondarySemanticSocialVsMixedEst,0.081,secondary.tex,stats/secondary/semantic_change.R,secondary/semantic_change.csv,term=social_gt_mixed
+secondarySemanticSocialVsMixedLo,0.054,secondary.tex,stats/secondary/semantic_change.R,secondary/semantic_change.csv,term=social_gt_mixed
+secondarySemanticSocialVsMixedHi,0.108,secondary.tex,stats/secondary/semantic_change.R,secondary/semantic_change.csv,term=social_gt_mixed
+secondarySemanticSocialVsMixedP,< .001,secondary.tex,stats/secondary/semantic_change.R,secondary/semantic_change.csv,term=social_gt_mixed
+secondaryAccSepVsMixedEst,1.992,secondary.tex,stats/secondary/phase2_accuracy.R,secondary/phase2_accuracy.csv,"analysis=phase2_accuracy_ordering, term=sep_gt_mixed"
+secondaryAccSepVsMixedLo,1.683,secondary.tex,stats/secondary/phase2_accuracy.R,secondary/phase2_accuracy.csv,"analysis=phase2_accuracy_ordering, term=sep_gt_mixed"
+secondaryAccSepVsMixedHi,2.301,secondary.tex,stats/secondary/phase2_accuracy.R,secondary/phase2_accuracy.csv,"analysis=phase2_accuracy_ordering, term=sep_gt_mixed"
+secondaryAccSepVsMixedP,< .001,secondary.tex,stats/secondary/phase2_accuracy.R,secondary/phase2_accuracy.csv,"analysis=phase2_accuracy_ordering, term=sep_gt_mixed"
+secondaryAccMixedVsSocialEst,0.441,secondary.tex,stats/secondary/phase2_accuracy.R,secondary/phase2_accuracy.csv,"analysis=phase2_accuracy_ordering, term=mixed_gt_social"
+secondaryAccMixedVsSocialLo,0.196,secondary.tex,stats/secondary/phase2_accuracy.R,secondary/phase2_accuracy.csv,"analysis=phase2_accuracy_ordering, term=mixed_gt_social"
+secondaryAccMixedVsSocialHi,0.686,secondary.tex,stats/secondary/phase2_accuracy.R,secondary/phase2_accuracy.csv,"analysis=phase2_accuracy_ordering, term=mixed_gt_social"
+secondaryAccMixedVsSocialP,< .001,secondary.tex,stats/secondary/phase2_accuracy.R,secondary/phase2_accuracy.csv,"analysis=phase2_accuracy_ordering, term=mixed_gt_social"
+secondaryAccSocialVsSocialFirstEst,0.075,secondary.tex,stats/secondary/phase2_accuracy.R,secondary/phase2_accuracy.csv,"analysis=phase2_accuracy_ordering, term=social_gt_socialfirst"
+secondaryAccSocialVsSocialFirstLo,-0.165,secondary.tex,stats/secondary/phase2_accuracy.R,secondary/phase2_accuracy.csv,"analysis=phase2_accuracy_ordering, term=social_gt_socialfirst"
+secondaryAccSocialVsSocialFirstHi,0.314,secondary.tex,stats/secondary/phase2_accuracy.R,secondary/phase2_accuracy.csv,"analysis=phase2_accuracy_ordering, term=social_gt_socialfirst"
+secondaryAccSocialVsSocialFirstP,.541,secondary.tex,stats/secondary/phase2_accuracy.R,secondary/phase2_accuracy.csv,"analysis=phase2_accuracy_ordering, term=social_gt_socialfirst"
+secondaryAccBlockEst,0.253,secondary.tex,stats/secondary/phase2_accuracy.R,secondary/phase2_accuracy.csv,analysis=phase2_accuracy_block
+secondaryAccBlockSE,0.018,secondary.tex,stats/secondary/phase2_accuracy.R,secondary/phase2_accuracy.csv,analysis=phase2_accuracy_block
+secondaryAccBlockStat,14.29,secondary.tex,stats/secondary/phase2_accuracy.R,secondary/phase2_accuracy.csv,analysis=phase2_accuracy_block
+secondaryAccBlockP,< .001,secondary.tex,stats/secondary/phase2_accuracy.R,secondary/phase2_accuracy.csv,analysis=phase2_accuracy_block
+secondaryAccBlockLo,0.218,secondary.tex,stats/secondary/phase2_accuracy.R,secondary/phase2_accuracy.csv,analysis=phase2_accuracy_block
+secondaryAccBlockHi,0.288,secondary.tex,stats/secondary/phase2_accuracy.R,secondary/phase2_accuracy.csv,analysis=phase2_accuracy_block
+secondaryIngroupListeners,471,secondary.tex,stats/secondary/ingroup_advantage.R,secondary/ingroup_advantage.csv,analysis=ingroup_advantage
+secondaryIngroupGames,59,secondary.tex,stats/secondary/ingroup_advantage.R,secondary/ingroup_advantage.csv,analysis=ingroup_advantage
+secondaryIngroupAdvEst,0.242,secondary.tex,stats/secondary/ingroup_advantage.R,secondary/ingroup_advantage.csv,analysis=ingroup_advantage
+secondaryIngroupAdvSE,0.017,secondary.tex,stats/secondary/ingroup_advantage.R,secondary/ingroup_advantage.csv,analysis=ingroup_advantage
+secondaryIngroupAdvStat,14.55,secondary.tex,stats/secondary/ingroup_advantage.R,secondary/ingroup_advantage.csv,analysis=ingroup_advantage
+secondaryIngroupAdvP,< .001,secondary.tex,stats/secondary/ingroup_advantage.R,secondary/ingroup_advantage.csv,analysis=ingroup_advantage
+secondaryIngroupAmplifyEst,0.023,secondary.tex,stats/secondary/ingroup_advantage.R,secondary/ingroup_advantage.csv,analysis=ingroup_advantage_amplification
+secondaryIngroupAmplifyLo,-0.025,secondary.tex,stats/secondary/ingroup_advantage.R,secondary/ingroup_advantage.csv,analysis=ingroup_advantage_amplification
+secondaryIngroupAmplifyHi,0.070,secondary.tex,stats/secondary/ingroup_advantage.R,secondary/ingroup_advantage.csv,analysis=ingroup_advantage_amplification
+secondaryIngroupAmplifyP,.341,secondary.tex,stats/secondary/ingroup_advantage.R,secondary/ingroup_advantage.csv,analysis=ingroup_advantage_amplification
+secondaryIngroupAdvMinFiveEst,0.236,secondary.tex,stats/secondary/ingroup_advantage.R,secondary/ingroup_advantage.csv,analysis=ingroup_advantage_min_five
+secondaryIngroupAdvMinFiveSE,0.017,secondary.tex,stats/secondary/ingroup_advantage.R,secondary/ingroup_advantage.csv,analysis=ingroup_advantage_min_five
+secondaryIngroupAdvMinFiveStat,13.62,secondary.tex,stats/secondary/ingroup_advantage.R,secondary/ingroup_advantage.csv,analysis=ingroup_advantage_min_five
+secondaryIngroupAdvMinFiveP,< .001,secondary.tex,stats/secondary/ingroup_advantage.R,secondary/ingroup_advantage.csv,analysis=ingroup_advantage_min_five
+secondaryGsSocialEst,0.350,secondary.tex,stats/secondary/specificity_vs_social_accuracy.R,secondary/specificity_vs_social_accuracy.csv,analysis=specificity_vs_social_accuracy
+secondaryGsSocialLo,0.091,secondary.tex,stats/secondary/specificity_vs_social_accuracy.R,secondary/specificity_vs_social_accuracy.csv,analysis=specificity_vs_social_accuracy
+secondaryGsSocialHi,0.609,secondary.tex,stats/secondary/specificity_vs_social_accuracy.R,secondary/specificity_vs_social_accuracy.csv,analysis=specificity_vs_social_accuracy
+secondaryGsSocialP,.009,secondary.tex,stats/secondary/specificity_vs_social_accuracy.R,secondary/specificity_vs_social_accuracy.csv,analysis=specificity_vs_social_accuracy
+secondaryGsSocialNGames,59,secondary.tex,stats/secondary/specificity_vs_social_accuracy.R,secondary/specificity_vs_social_accuracy.csv,analysis=specificity_vs_social_accuracy
+secondaryGsSocialWlsEst,0.184,secondary.tex,stats/secondary/specificity_vs_social_accuracy.R,secondary/specificity_vs_social_accuracy.csv,analysis=specificity_vs_social_accuracy_wls
+secondaryGsSocialWlsLo,-0.086,secondary.tex,stats/secondary/specificity_vs_social_accuracy.R,secondary/specificity_vs_social_accuracy.csv,analysis=specificity_vs_social_accuracy_wls
+secondaryGsSocialWlsHi,0.453,secondary.tex,stats/secondary/specificity_vs_social_accuracy.R,secondary/specificity_vs_social_accuracy.csv,analysis=specificity_vs_social_accuracy_wls
+secondaryGsSocialWlsP,.178,secondary.tex,stats/secondary/specificity_vs_social_accuracy.R,secondary/specificity_vs_social_accuracy.csv,analysis=specificity_vs_social_accuracy_wls
+secondarySocialAccBlockEst,0.082,secondary.tex,stats/secondary/social_accuracy_trend.R,secondary/social_accuracy_trend.csv,analysis=social_accuracy_trend
+secondarySocialAccBlockSE,0.015,secondary.tex,stats/secondary/social_accuracy_trend.R,secondary/social_accuracy_trend.csv,analysis=social_accuracy_trend
+secondarySocialAccBlockStat,5.55,secondary.tex,stats/secondary/social_accuracy_trend.R,secondary/social_accuracy_trend.csv,analysis=social_accuracy_trend
+secondarySocialAccBlockP,< .001,secondary.tex,stats/secondary/social_accuracy_trend.R,secondary/social_accuracy_trend.csv,analysis=social_accuracy_trend
+secondarySocialAccMean,0.809,secondary.tex,stats/secondary/social_accuracy_trend.R,secondary/social_accuracy_trend.csv,analysis=social_accuracy_trend
+secondarySocialAccN,"10{,}885",secondary.tex,stats/secondary/social_accuracy_trend.R,secondary/social_accuracy_trend.csv,analysis=social_accuracy_trend
+secondaryLengthBlockEst,-0.068,secondary.tex,stats/secondary/phase2_length.R,secondary/phase2_length.csv,analysis=phase2_length_block
+secondaryLengthBlockSE,0.004,secondary.tex,stats/secondary/phase2_length.R,secondary/phase2_length.csv,analysis=phase2_length_block
+secondaryLengthBlockStat,-16.39,secondary.tex,stats/secondary/phase2_length.R,secondary/phase2_length.csv,analysis=phase2_length_block
+secondaryLengthBlockP,< .001,secondary.tex,stats/secondary/phase2_length.R,secondary/phase2_length.csv,analysis=phase2_length_block
+secondaryLengthBlockLo,-0.076,secondary.tex,stats/secondary/phase2_length.R,secondary/phase2_length.csv,analysis=phase2_length_block
+secondaryLengthBlockHi,-0.060,secondary.tex,stats/secondary/phase2_length.R,secondary/phase2_length.csv,analysis=phase2_length_block
+secondarySwitchedReferSeparated,0.139,secondary.tex,stats/secondary/semantic_change.R,secondary/semantic_change_switched.csv,condition=refer_separated
+secondarySwitchedReferMixed,0.174,secondary.tex,stats/secondary/semantic_change.R,secondary/semantic_change_switched.csv,condition=refer_mixed
+secondarySwitchedSocialMixed,0.087,secondary.tex,stats/secondary/semantic_change.R,secondary/semantic_change_switched.csv,condition=social_mixed
+secondarySwitchedSocialFirst,0.075,secondary.tex,stats/secondary/semantic_change.R,secondary/semantic_change_switched.csv,condition=social_first
+surveyNRespondents,1012,survey.tex,report/descriptives.py: survey_macros(),,
+surveyNPlayers,1080,survey.tex,report/descriptives.py: survey_macros(),,
+surveyNRemovedRespondents,101,survey.tex,report/descriptives.py: survey_macros(),,
+surveyIdentificationN,1012,survey.tex,report/descriptives.py: survey_macros(),,
+surveyIdentificationMean,6.28,survey.tex,report/descriptives.py: survey_macros(),,
+surveyIdentificationSD,1.08,survey.tex,report/descriptives.py: survey_macros(),,
+surveyClosenessN,1012,survey.tex,report/descriptives.py: survey_macros(),,
+surveyClosenessMean,5.62,survey.tex,report/descriptives.py: survey_macros(),,
+surveyClosenessSD,1.44,survey.tex,report/descriptives.py: survey_macros(),,
+surveyGroupLanguageN,1012,survey.tex,report/descriptives.py: survey_macros(),,
+surveyGroupLanguageYes,997,survey.tex,report/descriptives.py: survey_macros(),,
+surveyGroupLanguagePropYes,0.985,survey.tex,report/descriptives.py: survey_macros(),,
+surveyAgeN,1008,survey.tex,report/descriptives.py: survey_macros(),,
+surveyAgeMean,39.98,survey.tex,report/descriptives.py: survey_macros(),,
+surveyAgeSD,11.90,survey.tex,report/descriptives.py: survey_macros(),,
+surveyAgeMin,18,survey.tex,report/descriptives.py: survey_macros(),,
+surveyAgeMax,81,survey.tex,report/descriptives.py: survey_macros(),,
+surveyGenderN,1008,survey.tex,report/descriptives.py: survey_macros(),,
+surveyGenderFemale,533,survey.tex,report/descriptives.py: survey_macros(),,
+surveyGenderFemalePct,52.9,survey.tex,report/descriptives.py: survey_macros(),,
+surveyGenderMale,455,survey.tex,report/descriptives.py: survey_macros(),,
+surveyGenderMalePct,45.1,survey.tex,report/descriptives.py: survey_macros(),,
+surveyGenderNonBinary,12,survey.tex,report/descriptives.py: survey_macros(),,
+surveyGenderNonBinaryPct,1.2,survey.tex,report/descriptives.py: survey_macros(),,
+surveyGenderOther,0,survey.tex,report/descriptives.py: survey_macros(),,
+surveyGenderOtherPct,0.0,survey.tex,report/descriptives.py: survey_macros(),,
+surveyGenderNotSaid,8,survey.tex,report/descriptives.py: survey_macros(),,
+surveyGenderNotSaidPct,0.8,survey.tex,report/descriptives.py: survey_macros(),,
+surveyEducationN,1006,survey.tex,report/descriptives.py: survey_macros(),,
+surveyEducationLessThanHighSchool,10,survey.tex,report/descriptives.py: survey_macros(),,
+surveyEducationLessThanHighSchoolPct,1.0,survey.tex,report/descriptives.py: survey_macros(),,
+surveyEducationHighSchool,114,survey.tex,report/descriptives.py: survey_macros(),,
+surveyEducationHighSchoolPct,11.3,survey.tex,report/descriptives.py: survey_macros(),,
+surveyEducationSomeCollege,246,survey.tex,report/descriptives.py: survey_macros(),,
+surveyEducationSomeCollegePct,24.5,survey.tex,report/descriptives.py: survey_macros(),,
+surveyEducationBachelors,465,survey.tex,report/descriptives.py: survey_macros(),,
+surveyEducationBachelorsPct,46.2,survey.tex,report/descriptives.py: survey_macros(),,
+surveyEducationAdvancedDegree,171,survey.tex,report/descriptives.py: survey_macros(),,
+surveyEducationAdvancedDegreePct,17.0,survey.tex,report/descriptives.py: survey_macros(),,
+surveyFeltHumanN,1008,survey.tex,report/descriptives.py: survey_macros(),,
+surveyFeltHumanNo,63,survey.tex,report/descriptives.py: survey_macros(),,
+surveyFeltHumanPropNo,0.062,survey.tex,report/descriptives.py: survey_macros(),,
+surveyNGamesFlagged,49,survey.tex,report/descriptives.py: survey_macros(),,
+surveyNGroupsFlagged,60,survey.tex,report/descriptives.py: survey_macros(),,
+surveyFeltHumanPropNoSeparated,0.059,survey.tex,report/descriptives.py: survey_macros(),,
+surveyFeltHumanPropNoMixed,0.064,survey.tex,report/descriptives.py: survey_macros(),,
+surveyUnderstoodN,1012,survey.tex,report/descriptives.py: survey_macros(),,
+surveyUnderstoodYes,1011,survey.tex,report/descriptives.py: survey_macros(),,
