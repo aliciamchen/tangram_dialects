@@ -1,8 +1,6 @@
-# Testing the roles of passive isolation and active social motivation in lexical variation using experimental microsocieties
+# Communicative goals shape the survival of linguistic diversity under social context
 
 This repository contains the experiment and analysis code for a study of how linguistic conventions develop within groups and change when groups interact. Participants play a tangram reference game in groups of three. The conditions vary whether groups interact in the second phase and whether participants are rewarded for identifying a speaker's group.
-
-The study data are not included in the repository, so reproducing the analyses requires a separate copy of the dataset. The analysis results and generated figure panels are included in `results/`. The pilot analyses and the benchmark for detecting AI-assisted play are available at the git tag `pilot-archive`.
 
 ## Analysis setup
 

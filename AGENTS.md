@@ -26,6 +26,7 @@ cd experiment && npm run test:unit    # Run the server unit tests
 ## Analysis, figures and writing
 
 - The preregistered models are frozen. Do not re-audit their random effects, priors or inference policies or propose refinements. Revision decisions are in `reviews/prereg-revision-decisions.md`, and subsequent decisions are in `decisions.md`. Compare analysis changes against the committed estimates, macros and panels with `git diff results/`.
+- The main manuscript source is in `writing/manuscript`. 
 - Exploratory work for a later paper goes in `explore/`, a private repository with its own guide. Move work into the article or analysis pipeline only at the author's request. An unregistered comparison requested for the current article goes in `stats/exploratory/`.
 - Show figure ideas as numbered candidates on an artifact page using `data/full/` and the committed estimates. Keep the builder in `reviews/atlas-build/<topic>/`. After the author picks a candidate, implement it under the figure rule. The author assembles panels from `results/plots/` in Illustrator. `make sync` copies the exports from `figures/paper_files/` and generated statistics from `results/macros/` into the manuscript.
 - Each directory in `writing/` is a gitignored Overleaf project synced through Dropbox. Leave the preregistration's text, models and figures frozen. Apply agreed article edits in the TeX source and use generated macros for statistics. 
