@@ -1,6 +1,6 @@
 # Dataset codebook
 
-Each dataset is a directory `data/<name>/` with the same layout, defined once in `preprocessing/dataset_paths.py` and mirrored in `stats/config.R`. The files somebody wrote by hand sit at the top of the directory, everything the pipeline generates sits one level down in a directory named for the step that writes it, and what the analysis scripts and the report layer generate goes to `results/`:
+Each dataset is stored in `data/<name>/`. The `tables/` directory contains the processed data, `measures/` contains similarities and description properties, and `model_inputs/` contains the aggregated tables used by the analyses. The table below describes the remaining files.
 
 | Path | Written by | Contents |
 |---|---|---|
@@ -13,22 +13,40 @@ Each dataset is a directory `data/<name>/` with the same layout, defined once in
 | `data/<name>/cache/` | `make estimates` | Fitted objects kept between runs: the permutation results, the brms fits and the H4 models that later scripts reuse; never committed |
 | `results/estimates/` | `make estimates` | One tidy estimates table per analysis script, with a `manifest.json` naming the script, the columns and the git commit that wrote each |
 | `results/macros/` | `make report` | The six macro files the manuscript reads, and `index.csv`, which says for each macro where its value comes from |
-| `results/plots/` | `make report` | The figure panels, one PDF each, from which the article's figures are assembled in Illustrator, and `index.csv`, which says for each panel which module draws it and from which data files |
+| `results/plots/` | `make report` | The figure panels as PDFs, and `index.csv`, which identifies the code and data behind each panel |
 
-The full sample is `data/full/`, which stays out of the repository until its public release, and `make smoke` writes a throwaway `data/smoke/`. A dataset other than `full` keeps its results inside its own directory, `data/<name>/results/`, so a trial run never touches the committed ones. In code, the layout supplies the paths, so none is typed:
+The study dataset is `data/full/` and is not included in the repository. Other datasets write their results to `data/<name>/results/`.
+
+## Using a dataset
+
+To reproduce the analyses and reports, keep the dataset's `tables/`, `classifier/` and `measures/` directories together, including `speaker_utterances_filtered.source.json` in `tables/`. Also include `participant_exclusions.csv`, `technical_exclusions.csv` when present, and `raw/manifest.json`: the report reads these files to count exclusions. `make model-inputs estimates report` rebuilds the model inputs and results from these files.
+
+The full integrity suite (`make test`) additionally needs the anonymized CSVs in `raw/`, `runs.txt`, and any `exclude_games.txt` and `integrity_exceptions.csv` supplied with the dataset. These checks compare the processed data with the raw records and documented exceptions. The Python unit tests (`make test-unit`) need no dataset.
+
+For an interactive analysis, load the tables from the repository root:
 
 ```python
+import pandas as pd
 from preprocessing.dataset_paths import dataset_dirs
+
 dirs = dataset_dirs("full")
 trials = pd.read_csv(dirs.tables / "trials.csv", low_memory=False)
 ```
 
 ```r
-source("stats/config.R")                    # the paths and constants of the active dataset
-tables <- load_tables("games", "trials")    # the tables a script names, as a named list
+source("stats/config.R")
+tables <- load_tables("games", "trials")
 ```
 
-Timestamps come from two clocks. The columns recorded in the participant's browser (`selectionRenderedAt`, `tangramSelectedAt`, `clickedAt`, `socialGuessSelectedAt`, `composeStartedAt` and the message `timestamp`) are comparable only within that participant, because browser clocks differ by seconds and occasionally by hours; the response times derived from them (`selectionRt`, `socialGuessRt`, `composeMs`) are within-participant differences and are safe. The columns recorded by the server (`selectionStartedAt`, `selectionEndedAt`, `gameStartTime`, `gameEndTime`) are comparable across everyone.
+Timestamps come from two clocks. Browser timestamps (`selectionRenderedAt`, `tangramSelectedAt`, `clickedAt`, `socialGuessSelectedAt`, `composeStartedAt` and message `timestamp`) should only be subtracted within a participant, because participants' clocks can differ. The derived durations (`selectionRt`, `socialGuessRt`, `composeMs`) use within-participant differences. Server timestamps (`selectionStartedAt`, `selectionEndedAt`, `gameStartTime`, `gameEndTime`) can be compared across participants.
+
+## Processing exports
+
+After completing the [Python setup](../README.md#analysis-setup), put each export at `experiment/data/<timestamp>/empirica-export-<timestamp>.zip`. Create `data/<name>/runs.txt` with one export timestamp per line, and add any exclusion files described below. From the repository root, run `make data DATASET=<name>`, replacing `<name>` with your dataset name.
+
+The message classifier needs [Google Cloud application-default credentials](https://docs.cloud.google.com/docs/authentication/set-up-adc-local-dev-environment) and a project with Vertex AI enabled. Set `GOOGLE_CLOUD_PROJECT` to that project, or select it in your gcloud configuration. The classifier reports the estimated number of calls and asks before spending credit; existing labels are reused. Computing the measures also downloads a sentence-transformer model when it is not already cached.
+
+For a local check without classification, run `make extract combine process-no-filter DATASET=<name>`. Without a current filtered utterance file, this uses all speaker messages, so its results will differ from an analysis with non-referential messages removed.
 
 ## Provenance and input files
 
@@ -40,9 +58,9 @@ Timestamps come from two clocks. The columns recorded in the participant's brows
 | `participant_exclusions.csv` | by hand, optional | `playerId,reason`, both required. `preprocessing.py` drops the player's messages from `messages.csv` and both utterance files, so every measure excludes them; flags `excluded` and `exclusionReason` on their rows and on the rows of the listeners they spoke to in `trials.csv` and `social_guesses.csv`; and blanks their `exitSurvey_*` answers in `players.csv` (the answers stay in `raw/`). `responseOpportunity` is left as computed |
 | `technical_exclusions.csv` | by hand, optional | `gameId,playerId,roundId,outcome,reason`: listener failures documented as technical. `outcome` is `referential`, `social` or `both` and a reason is required; `preprocessing.py` empties the affected `correct`, so the observation is missing rather than unsuccessful |
 | `tables/dropouts.csv` | `combine_runs.py` | One row per player record that never played a real game: quiz failures (`exitReason` = `quiz failed`, with the number of attempts), lobby timeouts (`ended` = `game failed`) and arrivals after the games were full (`ended` = `no more games`). `batchId` is the batch the record was attached to; `condition` and `tangramSet` come from that batch's treatment when the batch had exactly one, and are empty when the batch listed several or the participant never reached one. These records are removed from `raw/player.csv`, so this file is what the attrition report counts |
-| `integrity_exceptions.csv` | by hand, optional | `invariant,gameId,playerId,roundId,reason`: documented cases where an invariant checked by `preprocessing/test_data_integrity.py` does not hold (`roundId` is empty for a player-level case). The tests require the cases they find to be exactly the documented ones, so an undocumented case fails and so does a documented case that has disappeared. It records data loss and instrumentation races, never analytic choices. In the full sample: exit surveys lost to the server crash of 2026-09-23 (`exit_survey_missing`, and `exit_survey_page_two_missing` where only the second page was lost) and commit times written before the choice time by a double click (`commit_before_choice`) |
+| `integrity_exceptions.csv` | by hand, optional | `invariant,gameId,playerId,roundId,reason`: documented data loss or recording errors checked by `preprocessing/test_data_integrity.py`. `roundId` is empty for a player-level case. The tests fail if an exception is undocumented or if a documented exception no longer occurs |
 | `classifier/messages_classified.csv` | `filter_nonreferential.py classify` | `messages.csv` plus the classifier's verdict on each speaker message: `llm_label` (`R` or `NR`) and `is_referential`; listener messages are `True` with no label. It is also the label cache, keyed on game, round, sender, timestamp and text, so `classify` sends only the speaker messages that have no label here |
-| `tables/speaker_utterances_filtered.source.json` | `filter_nonreferential.py apply` | The sha256 and row count of the `messages.csv` the filtered utterances were built from. `compute_measures.py` and `config.R` refuse a filtered file whose record is missing or stale, and `preprocessing.py` deletes a stale one when it rewrites `messages.csv`, so a filtered file left over from an earlier `messages.csv` is never analyzed |
+| `tables/speaker_utterances_filtered.source.json` | `filter_nonreferential.py apply` | The SHA-256 hash and row count of the `messages.csv` used to build the filtered utterances. Keep this file with the CSVs: the analyses refuse filtered utterances if it is missing or does not match. Reprocessing messages deletes a filtered file that no longer matches |
 
 ## games.csv
 
@@ -120,7 +138,7 @@ The raw user agent, which the client records so a live problem can be debugged a
 
 ## exit_survey.csv
 
-One row per exit-survey respondent: a player of a real game who answered at least one survey item, in the order of `players.csv`. `players.csv` keeps the answers as they were given, for every player; this table holds the respondents only, with the answers typed, and it is the one the survey tests, the survey macros and the survey figure read, so that who counts as a respondent is decided in one place. An excluded participant's answers are blank in `players.csv`, so they are not a respondent.
+One row per player who answered at least one exit-survey item, in the order of `players.csv`. This table is used by the survey analyses and contains numeric versions of the rating and age fields. Excluded participants have no row because their survey answers are blank in `players.csv`.
 
 | Column | Description |
 |--------|-------------|
@@ -169,7 +187,7 @@ One row per player per reference-game round. Grouping rows by `gameId`, `roundId
 | `serverSpeakerId`, `serverInGroupListener`, `serverGroupSize` | The server's own record of the speaker, the listener's in-group status and the group size, written at role assignment from September 2026. The three columns above them are derived from the trio membership in this table, and the integrity suite checks that the two agree |
 | `reshuffleGroups`, `reshuffleTrios`, `reshuffleTriosOk`, `reshufflePairs` | The reshuffle's tally for a mixed Phase 2 trial: how many groups it formed, how many were trios, how many trios had exactly one in-group listener, and how many were pairs. The same for every player in the round; empty in Phase 1 and in `refer_separated` |
 | `excluded`, `exclusionReason` | Whether the row is excluded through `participant_exclusions.csv` and why: the participant's own reason on their rows, `speaker excluded: <reason>` on the rows of listeners they described to |
-| `condition` | The game's condition, as in `games.csv`, so no consumer joins it in |
+| `condition` | The game's condition, as in `games.csv` |
 | `block` | The block within the phase counted from 1, the paper's numbering (`blockNum` + 1) |
 | `gameBlock` | The block counted across the game with this game's own Phase 1 length, so Phase 2 of a 6 + 6 game starts at 7 |
 | `correct` | The referential accuracy outcome under the preregistered response-opportunity rule: 1 for a correct selection that reached the server by its scoring cutoff, 0 for an incorrect one, a timeout or a late arrival. Empty where the row is not a response opportunity, and where a participant exclusion or a documented technical failure (`technical_exclusions.csv`) made the observation missing |

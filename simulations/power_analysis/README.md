@@ -1,11 +1,32 @@
 # Power analysis
 
-The sample size was justified before data collection by simulating the study's main contrast from the six-player, full-feedback games of Boyce et al. (2024). `power_analysis_setup.Qmd` (Python) downloads those games, builds the two conditions from them, whole six-player games standing in for a mixed condition and two trios drawn from different games for a separated one, embeds the descriptions with the same sentence-transformer model the pipeline uses, and writes the pairwise similarity tables `pairwise_mixed.csv` and `pairwise_separate.csv` beside it. `fit_models.R` then fits the per-game group-specificity model to each table and writes `results_mixed.csv` and `results_separate.csv`, and `power_analysis_plots.Qmd` (R) reads both and draws the power curves. The intermediate tables are committed, so the plots render without the setup step. `test_power_analysis.py` checks the subgroup construction.
+These simulations estimate power for the contrast between the mixed and separated conditions using the six-player, full-feedback games from Boyce et al. (2024). Whole games represent the mixed condition. For the separated condition, each simulated game combines two trios drawn from different games.
+
+## Rendering the plots
+
+Install [Quarto](https://quarto.org/docs/get-started/) and restore the R packages using the [analysis setup instructions](../../README.md#analysis-setup). The intermediate tables are included in the repository, so you can render the power curves without downloading the source data or fitting the models again. Run this command from the repository root:
 
 ```bash
-quarto render simulations/power_analysis/power_analysis_setup.Qmd   # simulate the data (downloads the Boyce et al. tables)
-Rscript simulations/power_analysis/fit_models.R                     # fit the per-game models
-quarto render simulations/power_analysis/power_analysis_plots.Qmd   # plot the power curves
+quarto render simulations/power_analysis/power_analysis_plots.Qmd
 ```
 
-The rendered documents go to `_output/`, which is not committed. The notebooks predate the pipeline and are the record of the preregistered justification rather than a step of `make`.
+The HTML output is written to `simulations/power_analysis/_output/`, which is excluded from git because it can be regenerated.
+
+## Regenerating the tables
+
+The setup notebook also needs the project's Python environment, plus Jupyter, seaborn and pyreadr. The command below supplies those additional packages for the run using [uv's `--with` option](https://docs.astral.sh/uv/guides/scripts/#running-a-script-with-dependencies). Quarto uses [Jupyter to execute the Python notebook](https://quarto.org/docs/computations/python.html).
+
+From the repository root, run:
+
+```bash
+uv run --with jupyter --with seaborn --with pyreadr quarto render simulations/power_analysis/power_analysis_setup.Qmd
+quarto render simulations/power_analysis/power_analysis_plots.Qmd
+```
+
+The setup notebook downloads the source data, embeds the descriptions and writes `pairwise_mixed.csv` and `pairwise_separate.csv`. It then calls `fit_models.R`, which writes `results_mixed.csv` and `results_separate.csv`. These files are written beside the notebooks and replace the included tables.
+
+To refit the models from the existing pairwise tables without rerunning the Python notebook, use:
+
+```bash
+Rscript simulations/power_analysis/fit_models.R
+```

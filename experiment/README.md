@@ -1,60 +1,98 @@
 # The experiment
 
-The game is an [Empirica](https://empirica.ly/) app: the React client is in `client/`, the server callbacks in `server/src/`, the configuration both sides share (player counts, blocks, timing, scoring, exit reasons, completion codes) in `shared/constants.js`, and the treatments in `.empirica/treatments.yaml`, two per condition, one per tangram set. The Empirica release is pinned in `.empirica/release`.
+The experiment is an [Empirica](https://empirica.ly/) app. The React interface is in `client/`, and the server code is in `server/src/`. Settings shared by both are defined in `shared/constants.js`. The treatments are listed in `.empirica/treatments.yaml`, with two tangram sets for each condition:
 
-## Local development
+| Condition | Phase 2 |
+|---|---|
+| `refer_separated` | Players stay in their original groups |
+| `refer_mixed` | Groups are mixed |
+| `social_mixed` | Groups are mixed, and listeners also identify whether speakers belong to their original group |
+| `social_first` | The same task as `social_mixed`, announced before Phase 1 |
+
+## Setup
+
+Use Node 20 and install the [Empirica command-line tool](https://docs.empirica.ly/getting-started/setup). The project's Empirica release is recorded in `.empirica/release`. From the repository root, run:
 
 ```bash
+curl -fsS https://install.empirica.dev | sh
 cd experiment
-rm .empirica/local/tajriba.json   # a fresh database
+npm install
+npm install --prefix client
+npm install --prefix server
+cp .empirica/empirica.toml.example .empirica/empirica.toml
+```
+
+In `.empirica/empirica.toml`, replace the example `srtoken` and admin `password` with separate, long random values. This file is excluded from git because it contains credentials and is included in deployment bundles. The following commands assume you are in `experiment/`.
+
+## Running locally
+
+```bash
 empirica
 ```
 
-The admin panel is at http://localhost:3000/admin and players join at http://localhost:3000/. Click "New Batch", choose a treatment and open nine player tabs. Each player goes through consent, an identifier screen, the instructions and a comprehension quiz before entering the lobby. On Prolific the study link carries the participant's id, which fills and locks the identifier field; locally the field is typed. The four conditions are `refer_separated`, `refer_mixed`, `social_mixed` and `social_first`.
+Open the admin panel at http://localhost:3000/admin and sign in as `admin` with the password you set. Create a new batch, choose a treatment and the default lobby, then start the batch. A game needs nine players.
 
-The admin password and the token the server uses for its database are in `.empirica/empirica.toml`, created from `empirica.toml.example` with fresh random values. It is gitignored because `empirica bundle` ships it with the server.
+Players join at http://localhost:3000/. To try a game on one computer, open nine tabs with different test identifiers in the URL: `http://localhost:3000/?PROLIFIC_PID=local-1` through `local-9`. These identifiers give the tabs independent player logins and fill the identifier field. Each player completes consent, the instructions and a comprehension quiz before entering the lobby. In a Prolific study, the study link supplies the real `PROLIFIC_PID`.
+
+### Resetting local games
+
+Stop Empirica before resetting its database. The command below deletes the saved local games and player records, so copy `.empirica/local/tajriba.json` elsewhere first if you need to keep them:
+
+```bash
+rm .empirica/local/tajriba.json
+empirica
+```
 
 ## Tests
 
+Install the browser used by the end-to-end tests, then choose a test command:
+
 ```bash
-npm install
 npx playwright install chromium
-npm run test:unit         # server unit tests (vitest), no browser
-npm test                  # the whole Playwright suite in test mode (3+2 blocks at production timers)
-npm run test:group1       # one group: test:group1 to test:group4, test:group4:fast, test:holistic
-npm run test:smoke        # the specs tagged @smoke
-npm run test:holistic     # full-length games (6+6 blocks)
-npm run test:report       # the HTML report
+npm run test:unit         # Server unit tests; no browser needed
+npm run test:smoke        # A small set of end-to-end checks
+npm run test:group1       # One test group
+npm run test:holistic     # Full-length games
+npm test                 # The complete suite
+npm run test:report      # The HTML report
 ```
 
-The server unit tests cover the pure modules beside the callbacks (scoring, reshuffling, roles, idle detection, accuracy screening, group viability, compensation, avatars) and the rules in `shared/` (chat input, the engagement log, Prolific codes). The Playwright suite has 47 spec files in 13 categories, grouped into five projects that each start from a reset server:
-
-| Group | Categories |
+| Command | Coverage |
 |---|---|
-| group-1 | happy-path, communication, lobby, edge-cases |
-| group-2 | ui-verification, timing |
-| group-3 | data-integrity, condition-specific, score-display |
-| group-4 | idle-detection, group-viability, compensation |
-| group-holistic | full end-to-end games at production timing |
+| `npm run test:group1` | Basic games, communication, lobby and edge cases |
+| `npm run test:group2` | Interface and timing |
+| `npm run test:group3` | Data integrity, conditions and score display |
+| `npm run test:group4` | Inactivity, group viability and compensation |
+| `npm run test:holistic` | Full games with six blocks per phase |
 
-Run the groups through the npm scripts, which pair each group with its server-reset setup and pass `--no-deps`; a bare `npx playwright test <file>` replays every earlier group first. A single spec runs as `npx playwright test reset-server.setup tests/<category>/<spec>.spec.ts --project=setup-N --project=group-N --no-deps`. Only one run can use the Empirica server at a time, because every run binds ports 3000 and 8844 and resets the server's state: the harness takes a lock file and refuses to start while another run holds it, and `npm run test:free-ports` frees the ports. The test helpers are in `tests/helpers/`; `constants.ts` there re-exports `shared/constants.js`, so tests compare exit reasons and completion codes against the shared values rather than string literals.
+The other browser tests use three blocks in Phase 1 and two in Phase 2. `npm run test:group4:fast` also shortens the inactivity timers. Run groups through these npm scripts so that each starts with its server reset. Tests use ports 3000 and 8844 and clear the local database, so stop any local game first and run only one suite at a time.
+
+For a single spec, include its setup and group explicitly, replacing `N` with the group number:
+
+```bash
+npx playwright test reset-server.setup tests/<category>/<spec>.spec.ts --project=setup-N --project=group-N --no-deps
+```
 
 ## Deployment
 
-No production server exists: the server that ran the full sample was destroyed on 2026-10-10 after its exports were backed up. A new one is deployed following the [Empirica Ubuntu guide](https://docs.empirica.ly/guides/deploying-my-experiment/ubuntu-tutorial), with its hostname in `EMPIRICA_SERVER` in the repository-root `.env`:
+Follow the [Empirica Ubuntu guide](https://docs.empirica.ly/guides/deploying-my-experiment/ubuntu-tutorial) to configure the host, HTTPS and the service. On the machine that builds the bundle, set `VITE_SENTRY_DSN` in the repository-root `.env` to enable error reporting. If this file does not exist, create it from `.env.example` and fill in the values you need.
+
+Build the bundle from `experiment/`:
 
 ```bash
-cd experiment
 empirica bundle
-scp lexical-variation.tar.zst root@$EMPIRICA_SERVER:~/empirica/empirica.tar.zst
 ```
 
-Two things are easy to get wrong. The Sentry DSN is compiled into the client bundle, so it has to be in `.env` on the machine that builds, and a production build fails without it unless `ALLOW_NO_SENTRY=1` is set; the server reads none of the `.env` values. And after `empirica upgrade`, the server keeps running the old release until `~/empirica/.empirica/release` on the server is set to the new version and the service is restarted, because that file, not the bundle, chooses the release. The server restarts whenever the bundle file changes, which ends every game in progress, so a deploy happens before participants are invited.
+To build without Sentry, use `ALLOW_NO_SENTRY=1 empirica bundle` instead. The Sentry setting is included at build time, so changing it requires a new bundle.
 
-Avatars are served from `client/public/avatars/` rather than fetched at play time. `node scripts/fetch-avatars.mjs` regenerates the set if the block count, the roster or the avatar style changes, and `server/src/avatars.test.js` fails if a seed the server can generate has no file.
+Set `EMPIRICA_SERVER` in your shell to the deployment host, then upload the bundle:
 
-During a session, `operations/copy_tajriba.sh` runs `empirica export` on the server every five minutes and copies the zip into `experiment/data/<timestamp>/`; those exports are the pipeline's input. The sessions were run by hand on Prolific following `operations/procedures.md`.
+```bash
+scp lexical-variation.tar.zst "root@${EMPIRICA_SERVER}:~/empirica/empirica.tar.zst"
+```
 
-## Error monitoring
+With the service configured as in the Ubuntu guide, uploading a bundle restarts the server and ends any games in progress. Deploy before inviting participants. If you change the Empirica release, update `~/empirica/.empirica/release` on the server to match the project's release and restart the service.
 
-Client errors are reported to Sentry through `@sentry/react`, configured in `client/src/index.jsx`, with session replays for sessions that hit an error and all text and inputs masked. Every URL is cut at the `?` before it leaves the browser, so the Prolific id in the study link never reaches Sentry, and the Sentry user is the Empirica player id only. A websocket drop shows up as an unhandled error from Empirica's `TajribaParticipant.emit`; it is noise rather than a game bug, and the connection log on each player record is the record of disconnects.
+Avatars are included in `client/public/avatars/`. If you change the block count, player count or avatar style, regenerate them with `node scripts/fetch-avatars.mjs` before building.
+
+The [operations guide](../operations/procedures.md) explains how to back up exports and prepare Prolific payments.
